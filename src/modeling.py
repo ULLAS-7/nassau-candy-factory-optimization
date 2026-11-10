@@ -47,3 +47,4 @@ def predict_single_lead_time(model, product_name, factory, region, ship_mode, di
     }])
     pred = model.predict(df_sample)[0]
     return max(0.2, float(pred))
+

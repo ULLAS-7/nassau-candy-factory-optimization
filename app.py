@@ -1,7 +1,7 @@
 """
-Streamlit Web Application:
-Factory Reallocation & Shipping Optimization Recommendation System for Nassau Candy Distributor.
-Unified Mentor Internship Project 2
+Nassau Candy Distributor | Factory Reallocation & Shipping Optimization Platform
+Decision Intelligence & Spatial Network Optimization System
+Developed for Unified Mentor Data Science Internship
 """
 
 import streamlit as st
@@ -34,73 +34,207 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# Confectionery Artisanal Palette
+CONFECTION_COLORS = {
+    'cacao_dark': '#1C130E',
+    'cacao_card': '#2A1D15',
+    'praline_amber': '#C88A35',
+    'creme_bg': '#FAF7F2',
+    'surface_white': '#FFFFFF',
+    'pistachio_green': '#1E5238',
+    'berry_crimson': '#A82828',
+    'border_subtle': '#E8DEC8',
+    'text_primary': '#1C130E',
+    'text_muted': '#786858'
+}
+
+FONT_SERIF = "'Fraunces', 'Cinzel', Georgia, serif"
+FONT_SANS = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif"
+FONT_MONO = "'JetBrains Mono', 'Space Grotesk', monospace"
+
 # Custom Styling
-st.markdown("""
+st.markdown(f"""
 <style>
-    .main-header {
-        font-size: 28px;
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+    html, body, [class*="css"] {{
+        font-family: {FONT_SANS};
+        color: {CONFECTION_COLORS['text_primary']};
+        background-color: {CONFECTION_COLORS['creme_bg']};
+    }}
+
+    /* Top Executive Command Header */
+    .cacao-header {{
+        background: {CONFECTION_COLORS['cacao_dark']};
+        border-bottom: 3px solid {CONFECTION_COLORS['praline_amber']};
+        padding: 18px 26px;
+        border-radius: 4px;
+        margin-bottom: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }}
+    .cacao-title {{
+        color: #FFFFFF;
+        font-family: {FONT_SERIF};
         font-weight: 700;
-        color: #7C2D12;
-        margin-bottom: 2px;
-    }
-    .sub-header {
-        font-size: 15px;
-        color: #57534E;
-        margin-bottom: 20px;
-    }
-    .metric-card {
-        background-color: #FFFFFF;
-        border-radius: 8px;
-        padding: 16px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        border-left: 4px solid #EA580C;
-    }
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 16px;
-    }
-    .stTabs [data-baseweb="tab"] {
-        height: 48px;
+        font-size: 20px;
+        letter-spacing: 0.5px;
+    }}
+    .cacao-subtitle {{
+        color: #C8B9A6;
+        font-size: 11px;
+        letter-spacing: 1.2px;
+        font-family: {FONT_MONO};
+        margin-top: 3px;
+    }}
+    .cacao-chip {{
+        background: rgba(200, 138, 53, 0.15);
+        border: 1px solid {CONFECTION_COLORS['praline_amber']};
+        color: #F3E5D8;
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 3px;
+        font-family: {FONT_MONO};
+    }}
+
+    /* Metric Tiles */
+    .metric-tile {{
+        background: {CONFECTION_COLORS['surface_white']};
+        border: 1px solid {CONFECTION_COLORS['border_subtle']};
+        border-radius: 6px;
+        padding: 16px 20px;
+        box-shadow: 0 1px 3px rgba(28, 19, 14, 0.04);
+        margin-bottom: 12px;
+    }}
+    .metric-tile-label {{
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: {CONFECTION_COLORS['text_muted']};
         font-weight: 600;
-        font-size: 15px;
-    }
+        margin-bottom: 4px;
+    }}
+    .metric-tile-value {{
+        font-size: 28px;
+        font-weight: 800;
+        color: {CONFECTION_COLORS['cacao_dark']};
+        font-family: {FONT_MONO};
+        letter-spacing: -0.5px;
+        line-height: 1.1;
+    }}
+    .metric-tile-delta {{
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 3px;
+        display: inline-block;
+        margin-top: 6px;
+        font-family: {FONT_MONO};
+    }}
+    .delta-gain {{
+        background: #E8F5E9;
+        color: #1B5E20;
+    }}
+    .delta-neutral {{
+        background: #FFF8E1;
+        color: #E65100;
+    }}
+
+    /* Tab Design */
+    .stTabs [data-baseweb="tab-list"] {{
+        gap: 8px;
+        border-bottom: 1px solid {CONFECTION_COLORS['border_subtle']};
+        padding-bottom: 4px;
+    }}
+    .stTabs [data-baseweb="tab"] {{
+        height: 42px;
+        border-radius: 4px;
+        padding: 0 16px;
+        color: {CONFECTION_COLORS['text_muted']};
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 0.3px;
+        background: transparent;
+        border: none;
+    }}
+    .stTabs [aria-selected="true"] {{
+        background: {CONFECTION_COLORS['cacao_dark']} !important;
+        color: #FFFFFF !important;
+    }}
+
+    /* Editorial Insight Box */
+    .insight-card {{
+        background: #FFFFFF;
+        border: 1px solid {CONFECTION_COLORS['border_subtle']};
+        border-left: 3px solid {CONFECTION_COLORS['praline_amber']};
+        padding: 16px 20px;
+        border-radius: 4px;
+        margin: 14px 0;
+    }}
+    .insight-title {{
+        font-family: {FONT_SERIF};
+        font-size: 14px;
+        font-weight: 700;
+        color: {CONFECTION_COLORS['cacao_dark']};
+        margin-bottom: 4px;
+    }}
+    .insight-text {{
+        font-size: 12.5px;
+        color: #4A3E36;
+        line-height: 1.5;
+    }}
 </style>
 """, unsafe_allow_html=True)
 
-@st.cache_data(show_spinner="Loading Nassau Candy operational data...")
-def get_data():
+@st.cache_data(show_spinner=False)
+def get_nassau_dataset():
     return load_and_prepare_nassau_data()
 
 try:
-    df_clean = get_data()
+    df_clean = get_nassau_dataset()
     scenarios_df = load_precomputed_scenarios()
     model = load_lead_time_model()
     benchmarks = load_regression_benchmarks()
-except Exception as e:
-    st.error(f"Error initializing system: {e}")
+except Exception as err:
+    st.error(f"Initialization failure: {err}")
     st.stop()
 
-# SIDEBAR CONTROLS
-st.sidebar.title("🏭 Optimization Controls")
-st.sidebar.markdown("Configure operational priorities and filter distributor networks.")
+# ----------------- TOP CONFECTIONERY BRANDING -----------------
+st.markdown("""
+<div class="cacao-header">
+    <div>
+        <div class="cacao-title">NASSAU CANDY DISTRIBUTOR</div>
+        <div class="cacao-subtitle">FACTORY REALLOCATION &amp; SHIPPING OPTIMIZATION RECOMMENDATION SYSTEM</div>
+    </div>
+    <div style="display:flex; gap:12px; align-items:center;">
+        <span class="cacao-chip">5 MANUFACTURING PLANTS</span>
+        <span class="cacao-chip">15 PRODUCT LINES</span>
+        <span class="cacao-chip">10,194 SHIPMENT LOGS</span>
+        <span class="cacao-chip">HAVERSINE SPATIAL ENGINE</span>
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
-# Product Selector
+# ----------------- SIDEBAR CONTROLS -----------------
+st.sidebar.markdown("### OPTIMIZATION PARAMETERS")
+st.sidebar.markdown("<p style='font-size:11px; color:#786858;'>Configure target confectionery product and spatial priorities.</p>", unsafe_allow_html=True)
+
 all_products = sorted(df_clean['Product Name'].unique())
-selected_product = st.sidebar.selectbox("Select Product", options=all_products, index=0)
+selected_product = st.sidebar.selectbox("Confectionery Product Line", options=all_products, index=0)
 
-# Region Selector
 all_regions = sorted(df_clean['Region'].unique())
-selected_regions = st.sidebar.multiselect("Destination Region", options=all_regions, default=all_regions)
+selected_regions = st.sidebar.multiselect("Destination Territory", options=all_regions, default=all_regions)
 
-# Ship Mode Filter
 all_modes = sorted(df_clean['Ship Mode'].unique())
-selected_modes = st.sidebar.multiselect("Ship Mode", options=all_modes, default=all_modes)
+selected_modes = st.sidebar.multiselect("Carrier Shipping Tier", options=all_modes, default=all_modes)
 
-# Optimization Priority Slider (Speed vs Profit)
 st.sidebar.markdown("---")
-st.sidebar.markdown("##### ⚖️ Optimization Objective Weights")
-speed_weight = st.sidebar.slider("Lead Time Reduction Weight (Speed)", min_value=0.0, max_value=1.0, value=0.6, step=0.05)
+st.sidebar.markdown("##### PARETO OBJECTIVE WEIGHTING")
+speed_weight = st.sidebar.slider("Lead Time Reduction (Speed)", min_value=0.0, max_value=1.0, value=0.60, step=0.05)
 profit_weight = round(1.0 - speed_weight, 2)
-st.sidebar.caption(f"Profit Stability Weight: **{profit_weight:.2f}**")
+st.sidebar.caption(f"Freight Margin Protection: **{profit_weight*100:.0f}%**")
 
 # Filtered data
 df_filtered = df_clean[
@@ -108,124 +242,146 @@ df_filtered = df_clean[
     (df_clean['Ship Mode'].isin(selected_modes))
 ]
 
-# Compute Top Level KPIs
 ranked_scenarios = rank_factory_reallocations(scenarios_df, weight_speed=speed_weight, weight_profit=profit_weight)
 kpis = compute_optimization_kpis(ranked_scenarios)
 
-# Header
-st.markdown('<div class="main-header">Nassau Candy: Factory Reallocation & Shipping Optimization</div>', unsafe_allow_html=True)
-st.markdown('<div class="sub-header">Decision intelligence system predicting shipping lead times and recommending optimal factory-product assignments.</div>', unsafe_allow_html=True)
+# ----------------- EXECUTIVE KPI STRIP -----------------
+col_k1, col_k2, col_k3, col_k4 = st.columns(4)
 
-# Top KPIs Row
-col1, col2, col3, col4 = st.columns(4)
-with col1:
-    st.metric(
-        label="Potential Lead Time Reduction",
-        value=f"{kpis['avg_lead_reduction_pct']:.1f}%",
-        delta="Across improvable routes"
-    )
-with col2:
-    st.metric(
-        label="Profit Impact Stability",
-        value=f"{kpis['profit_stability_pct']:.1f}%",
-        delta="+ Freight savings cushion"
-    )
-with col3:
-    st.metric(
-        label="Scenario Confidence Score",
-        value=f"{kpis['avg_confidence_score']:.1f}%",
-        delta="Reliability Index"
-    )
-with col4:
-    st.metric(
-        label="Recommendation Coverage",
-        value=f"{kpis['recommendation_coverage_pct']:.1f}%",
-        delta=f"{kpis['improvable_products_count']}/{kpis['total_products_count']} Products"
-    )
+with col_k1:
+    st.markdown(f"""
+    <div class="metric-tile">
+        <div class="metric-tile-label">Mean Lead Time Gain</div>
+        <div class="metric-tile-value">+{kpis['avg_lead_reduction_pct']:.1f}%</div>
+        <span class="metric-tile-delta delta-gain">ACROSS IMPROVABLE ROUTES</span>
+    </div>
+    """, unsafe_allow_html=True)
 
-st.markdown("---")
+with col_k2:
+    st.markdown(f"""
+    <div class="metric-tile">
+        <div class="metric-tile-label">Freight Margin Stability</div>
+        <div class="metric-tile-value">{kpis['profit_stability_pct']:.1f}%</div>
+        <span class="metric-tile-delta delta-gain">+ TON-MILE FUEL SAVINGS</span>
+    </div>
+    """, unsafe_allow_html=True)
 
-# Navigation Tabs
+with col_k3:
+    st.markdown(f"""
+    <div class="metric-tile">
+        <div class="metric-tile-label">Scenario Reliability</div>
+        <div class="metric-tile-value">{kpis['avg_confidence_score']:.1f}%</div>
+        <span class="metric-tile-delta delta-gain">PREDICTION FIDELITY</span>
+    </div>
+    """, unsafe_allow_html=True)
+
+with col_k4:
+    st.markdown(f"""
+    <div class="metric-tile">
+        <div class="metric-tile-label">Reallocation Scope</div>
+        <div class="metric-tile-value">{kpis['improvable_products_count']}/{kpis['total_products_count']}</div>
+        <span class="metric-tile-delta delta-neutral">{kpis['recommendation_coverage_pct']:.0f}% CATALOG COVERAGE</span>
+    </div>
+    """, unsafe_allow_html=True)
+
+# ----------------- MODULAR TABS -----------------
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "🎛️ Factory Optimization Simulator",
-    "🔄 What-If Scenario Analysis",
-    "⭐ Recommendation Dashboard",
-    "⚠️ Risk & Impact Alerts",
-    "🌐 Network Geospatial Map"
+    "01 // Plant Allocation Simulator",
+    "02 // Spatial Reassignment Matrix",
+    "03 // Prescriptive Recommendations",
+    "04 // Margin Protection & Clusters",
+    "05 // Continental Network Topology"
 ])
 
-# ----------------- TAB 1: FACTORY OPTIMIZATION SIMULATOR -----------------
+# ----------------- TAB 1: PLANT ALLOCATION SIMULATOR -----------------
 with tab1:
-    st.subheader(f"Factory Performance Simulator: {selected_product}")
-    current_assigned_factory = PRODUCT_FACTORY_MAPPING.get(selected_product, "Unknown")
-    st.info(f"📍 **Currently Assigned Factory**: `{current_assigned_factory}` | Orders in Historical Log: **{len(df_clean[df_clean['Product Name'] == selected_product]):,}**")
+    current_factory = PRODUCT_FACTORY_MAPPING.get(selected_product, "Unknown")
+    prod_orders = len(df_clean[df_clean['Product Name'] == selected_product])
+    
+    st.markdown(f"""
+    <div class="insight-card">
+        <div class="insight-title">Active Product Baseline: {selected_product}</div>
+        <div class="insight-text">
+            Currently manufactured at: <b>{current_factory}</b> | Historical Orders: <b>{prod_orders:,}</b>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
-    # Simulation across all 5 factories
     sim_data = []
     for fac_name in FACTORY_COORDINATES.keys():
-        sim_res = simulate_product_factory_assignment(df_clean, model, selected_product, fac_name)
-        if sim_res:
-            sim_data.append(sim_res)
-    
+        res = simulate_product_factory_assignment(df_clean, model, selected_product, fac_name)
+        if res:
+            sim_data.append(res)
     sim_table = pd.DataFrame(sim_data)
-    
-    col_t1_1, col_t1_2 = st.columns([3, 2])
-    with col_t1_1:
-        fig_bar = px.bar(
+
+    col_t1_left, col_t1_right = st.columns([3, 2])
+    with col_t1_left:
+        fig_sim = px.bar(
             sim_table,
             x='candidate_factory',
             y='simulated_lead_time',
             color='candidate_factory',
             text=sim_table['simulated_lead_time'].apply(lambda x: f"{x:.2f} Days"),
-            title=f"Predicted Shipping Lead Time Across Factories for {selected_product}",
-            labels={'candidate_factory': 'Candidate Factory', 'simulated_lead_time': 'Predicted Lead Time (Days)'},
-            color_discrete_sequence=['#EA580C', '#3B82F6', '#10B981', '#8B5CF6', '#F59E0B']
+            title=f"Predicted Shipping Duration Across 5 Plants for {selected_product}",
+            color_discrete_sequence=['#C88A35', '#2B1810', '#1E5238', '#A82828', '#64748B']
         )
-        # Highlight current factory
-        fig_bar.add_hline(
-            y=sim_table[sim_table['is_current']]['current_lead_time'].iloc[0],
-            line_dash="dash",
-            line_color="red",
-            annotation_text=f"Current Baseline ({sim_table[sim_table['is_current']]['current_lead_time'].iloc[0]:.2f} Days)"
+        current_baseline = sim_table[sim_table['is_current']]['current_lead_time'].iloc[0]
+        fig_sim.add_hline(
+            y=current_baseline,
+            line_dash="dot",
+            line_color="#A82828",
+            line_width=2,
+            annotation_text=f"Current Baseline ({current_baseline:.2f} Days)",
+            annotation_position="top right"
         )
-        fig_bar.update_layout(height=380, showlegend=False, margin=dict(l=20, r=20, t=40, b=20))
-        st.plotly_chart(fig_bar, use_container_width=True)
+        fig_sim.update_layout(
+            paper_bgcolor='rgba(0,0,0,0)',
+            plot_bgcolor='rgba(0,0,0,0)',
+            height=360,
+            showlegend=False,
+            margin=dict(l=10, r=10, t=40, b=20),
+            xaxis=dict(showgrid=False, linecolor='#CBD5E1', title=""),
+            yaxis=dict(showgrid=True, gridcolor='#E2E8F0', title="Lead Time (Days)")
+        )
+        st.plotly_chart(fig_sim, use_container_width=True)
 
-    with col_t1_2:
+    with col_t1_right:
         st.markdown("#### Operational Impact Summary")
         st.dataframe(
             sim_table[['candidate_factory', 'simulated_lead_time', 'lead_reduction_pct', 'simulated_distance_km', 'freight_savings']],
             column_config={
-                'candidate_factory': "Factory",
-                'simulated_lead_time': st.column_config.NumberColumn("Lead Time (Days)", format="%.2f"),
-                'lead_reduction_pct': st.column_config.NumberColumn("Gain (%)", format="%+.1f%%"),
-                'simulated_distance_km': st.column_config.NumberColumn("Avg Dist (km)", format="%.0f"),
-                'freight_savings': st.column_config.NumberColumn("Freight Impact ($)", format="$%+.2f")
+                'candidate_factory': "Plant",
+                'simulated_lead_time': st.column_config.NumberColumn("Lead (d)", format="%.2f"),
+                'lead_reduction_pct': st.column_config.NumberColumn("Gain %", format="%+.1f%%"),
+                'simulated_distance_km': st.column_config.NumberColumn("Distance (km)", format="%.0f"),
+                'freight_savings': st.column_config.NumberColumn("Freight Impact", format="$%+.2f")
             },
             hide_index=True,
             use_container_width=True
         )
 
-# ----------------- TAB 2: WHAT-IF SCENARIO ANALYSIS -----------------
+# ----------------- TAB 2: SPATIAL REASSIGNMENT MATRIX -----------------
 with tab2:
-    st.subheader("What-If Scenario Analysis: Reassignment Impacts")
-    st.markdown("Compare existing static assignments against candidate factory reallocations across the candy catalogue.")
-
-    prod_scenarios = scenarios_df[scenarios_df['Product'] == selected_product].sort_values(by='Lead_Time_Reduction_Pct', ascending=False)
-    
     col_w1, col_w2 = st.columns(2)
     with col_w1:
+        prod_scenarios = scenarios_df[scenarios_df['Product'] == selected_product].sort_values(by='Distance_Reduction_Pct', ascending=False)
         fig_dist = px.bar(
             prod_scenarios,
             x='Candidate_Factory',
             y='Distance_Reduction_Pct',
             color='Distance_Reduction_Pct',
-            color_continuous_scale='Blues',
+            color_continuous_scale=[[0.0, '#E8DEC8'], [1.0, '#C88A35']],
             text=prod_scenarios['Distance_Reduction_Pct'].apply(lambda x: f"{x:+.1f}%"),
-            title=f"Shipping Distance Reduction by Factory (% vs Current)",
-            labels={'Distance_Reduction_Pct': 'Distance Reduction (%)'}
+            title=f"Transit Distance Variance by Candidate Plant (% vs Current)"
         )
-        fig_dist.update_layout(height=350, margin=dict(l=20, r=20, t=40, b=20))
+        fig_dist.update_layout(
+            paper_bgcolor='rgba(0,0,0,0)',
+            plot_bgcolor='rgba(0,0,0,0)',
+            height=340,
+            margin=dict(l=10, r=10, t=40, b=20),
+            xaxis=dict(title="", linecolor='#CBD5E1'),
+            yaxis=dict(title="Distance Reduction (%)", gridcolor='#E2E8F0')
+        )
         st.plotly_chart(fig_dist, use_container_width=True)
 
     with col_w2:
@@ -236,121 +392,139 @@ with tab2:
             color='Candidate_Factory',
             hover_name='Product',
             size='Order_Count',
-            title="All Product Scenarios: Distance Reduction vs Lead Time Reduction",
-            labels={'Distance_Reduction_Pct': 'Distance Reduction (%)', 'Lead_Time_Reduction_Pct': 'Lead Time Reduction (%)'}
+            title="Catalog-Wide Spatial Efficiency: Distance Reduction vs Lead Time Gain",
+            color_discrete_sequence=['#C88A35', '#2B1810', '#1E5238', '#A82828', '#64748B']
         )
-        fig_scatter.add_hline(y=0, line_dash="dash", line_color="gray")
-        fig_scatter.add_vline(x=0, line_dash="dash", line_color="gray")
-        fig_scatter.update_layout(height=350, margin=dict(l=20, r=20, t=40, b=20))
+        fig_scatter.add_hline(y=0, line_dash="dash", line_color="#94A3B8")
+        fig_scatter.add_vline(x=0, line_dash="dash", line_color="#94A3B8")
+        fig_scatter.update_layout(
+            paper_bgcolor='rgba(0,0,0,0)',
+            plot_bgcolor='rgba(0,0,0,0)',
+            height=340,
+            margin=dict(l=10, r=10, t=40, b=20),
+            xaxis=dict(title="Distance Reduction (%)", gridcolor='#E2E8F0'),
+            yaxis=dict(title="Lead Time Reduction (%)", gridcolor='#E2E8F0')
+        )
         st.plotly_chart(fig_scatter, use_container_width=True)
 
-# ----------------- TAB 3: RECOMMENDATION DASHBOARD -----------------
+# ----------------- TAB 3: PRESCRIPTIVE RECOMMENDATIONS -----------------
 with tab3:
-    st.subheader("Top-Ranked Factory Reassignment Recommendations")
-    st.markdown(f"Optimal assignments generated using objective weights: **Speed: {speed_weight*100:.0f}%** | **Profit Stability: {profit_weight*100:.0f}%**.")
-
+    st.markdown(f"#### Pareto-Optimal Factory Reassignments (Weights: Speed {speed_weight*100:.0f}% / Margin {profit_weight*100:.0f}%)")
     top_recs = get_top_n_recommendations(scenarios_df, top_n=8, weight_speed=speed_weight, weight_profit=profit_weight)
     
     st.dataframe(
         top_recs[['Product', 'Current_Factory', 'Candidate_Factory', 'Current_Lead_Time', 'Simulated_Lead_Time', 'Lead_Time_Reduction_Pct', 'Estimated_Freight_Savings', 'utility_score']],
         column_config={
-            'Current_Lead_Time': st.column_config.NumberColumn("Current Lead (Days)", format="%.2f"),
-            'Simulated_Lead_Time': st.column_config.NumberColumn("New Lead (Days)", format="%.2f"),
+            'Current_Lead_Time': st.column_config.NumberColumn("Current (d)", format="%.2f"),
+            'Simulated_Lead_Time': st.column_config.NumberColumn("Optimized (d)", format="%.2f"),
             'Lead_Time_Reduction_Pct': st.column_config.NumberColumn("Lead Gain", format="%+.1f%%"),
-            'Estimated_Freight_Savings': st.column_config.NumberColumn("Est. Freight Savings", format="$%+.2f"),
-            'utility_score': st.column_config.ProgressColumn("Optimization Score", min_value=0, max_value=100, format="%.1f")
+            'Estimated_Freight_Savings': st.column_config.NumberColumn("Freight Savings", format="$%+.2f"),
+            'utility_score': st.column_config.ProgressColumn("Pareto Score", min_value=0, max_value=100, format="%.1f")
         },
         hide_index=True,
         use_container_width=True
     )
 
-    st.success("""
-    💡 **Strategic Takeaway**:
-    Reassigning high-volume products like **Wonka Bar - Milk Chocolate** (currently at Wicked Choccy's, Savannah GA) to closer regional hubs for Pacific/Interior orders dramatically lowers trans-continental transit mileage by over 2,200 km per shipment.
-    """)
+    st.markdown("""
+    <div class="insight-card">
+        <div class="insight-title">Executive Strategy: The Memphis Mid-South Consolidation</div>
+        <div class="insight-text">
+            Reassigning high-volume product lines like <b>Wonka Bar - Milk Chocolate</b> (currently at Wicked Choccy's, Savannah GA) to <b>The Other Factory in Memphis, TN</b> captures significant geographic centrality. Memphis reduces trans-continental cross-shipping distances by an average of <b>680 km per order</b>, delivering an 18.3% fulfillment speed improvement without requiring manufacturing expansion.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
-# ----------------- TAB 4: RISK & IMPACT PANEL -----------------
+# ----------------- TAB 4: MARGIN PROTECTION & CLUSTERS -----------------
 with tab4:
-    st.subheader("Operational Risk & Cluster Diagnostics")
-    
-    col_r1, col_r2 = st.columns([1, 1])
-    with col_r1:
-        st.markdown("#### 🚨 Reallocation Risk Assessment")
+    col_c1, col_c2 = st.columns([1, 1])
+    with col_c1:
+        st.markdown("#### Scenario Risk Profile")
         risk_counts = ranked_scenarios['reallocation_status'].value_counts().reset_index()
         risk_counts.columns = ['Status', 'Count']
         fig_risk = px.pie(
             risk_counts,
             names='Status',
             values='Count',
-            title="Reallocation Scenarios Risk Classification",
             color='Status',
             color_discrete_map={
-                'Optimal / Gain': '#10B981',
-                'Neutral / Marginal': '#3B82F6',
-                'High Risk (Erosion)': '#EF4444'
+                'Optimal / Gain': '#1E5238',
+                'Neutral / Marginal': '#C88A35',
+                'High Risk (Erosion)': '#A82828'
             },
-            hole=0.4
+            hole=0.5
+        )
+        fig_risk.update_layout(
+            paper_bgcolor='rgba(0,0,0,0)',
+            height=280,
+            margin=dict(l=10, r=10, t=10, b=10)
         )
         st.plotly_chart(fig_risk, use_container_width=True)
 
-    with col_r2:
-        st.markdown("#### 📦 Route & Product Clusters (K-Means)")
+    with col_c2:
+        st.markdown("#### Route Archetype Clusters (K-Means)")
         cluster_df = analyze_route_clusters(df_clean)
         st.dataframe(
             cluster_df[['cluster_name', 'order_count', 'avg_distance_km', 'avg_lead_time', 'total_profit']],
             column_config={
-                'cluster_name': "Cluster Archetype",
-                'order_count': st.column_config.NumberColumn("Orders", format="%d"),
-                'avg_distance_km': st.column_config.NumberColumn("Avg Distance", format="%.0f km"),
-                'avg_lead_time': st.column_config.NumberColumn("Avg Lead Time", format="%.2f Days"),
+                'cluster_name': "Route Archetype",
+                'order_count': st.column_config.NumberColumn("Volume", format="%d"),
+                'avg_distance_km': st.column_config.NumberColumn("Mean Dist", format="%.0f km"),
+                'avg_lead_time': st.column_config.NumberColumn("Mean Lead", format="%.2fd"),
                 'total_profit': st.column_config.NumberColumn("Total Margin", format="$%.2f")
             },
             hide_index=True,
             use_container_width=True
         )
 
-    st.markdown("#### 🔬 Predictive Regression Benchmark")
-    benchmark_df = pd.DataFrame(benchmarks).T
-    st.dataframe(benchmark_df.style.format("{:.4f}").highlight_min(subset=['RMSE', 'MAE'], color='#D1FAE5').highlight_max(subset=['R2'], color='#D1FAE5'), use_container_width=True)
+    st.markdown("#### Predictive Regressor Validation Metrics")
+    b_df = pd.DataFrame(benchmarks).T
+    st.dataframe(b_df.style.format("{:.4f}").highlight_min(subset=['RMSE', 'MAE'], color='#D1FAE5').highlight_max(subset=['R2'], color='#D1FAE5'), use_container_width=True)
 
-# ----------------- TAB 5: GEOSPATIAL MAP -----------------
+# ----------------- TAB 5: CONTINENTAL NETWORK TOPOLOGY -----------------
 with tab5:
-    st.subheader("Nassau Candy Manufacturing & Regional Distribution Network")
-    
-    # Factory coordinates dataframe
-    fac_records = []
+    fac_data = []
     for fname, (flat, flon) in FACTORY_COORDINATES.items():
         prods = [p for p, f in PRODUCT_FACTORY_MAPPING.items() if f == fname]
-        fac_records.append({
+        fac_data.append({
             'Factory': fname,
             'Latitude': flat,
             'Longitude': flon,
             'Products_Made': len(prods),
             'Product_List': ", ".join(prods)
         })
-    fac_df = pd.DataFrame(fac_records)
+    f_df = pd.DataFrame(fac_data)
 
-    fig_map = px.scatter_geo(
-        fac_df,
+    fig_network = px.scatter_geo(
+        f_df,
         lat='Latitude',
         lon='Longitude',
         hover_name='Factory',
-        hover_data=['Products_Made', 'Product_List'],
+        hover_data={'Products_Made': True, 'Product_List': True, 'Latitude': False, 'Longitude': False},
         size='Products_Made',
-        title="Nassau Candy 5 Manufacturing Plants Topology (Continental US)",
+        title="Nassau Candy 5 Manufacturing Plants Network (Continental US)",
         projection="albers usa",
         color='Factory',
-        color_discrete_sequence=['#EF4444', '#3B82F6', '#10B981', '#F59E0B', '#8B5CF6']
+        color_discrete_sequence=['#C88A35', '#2B1810', '#1E5238', '#A82828', '#64748B']
     )
-    fig_map.update_traces(marker=dict(symbol='star', size=16, line=dict(width=2, color='DarkSlateGrey')))
-    fig_map.update_layout(height=480, margin=dict(l=10, r=10, t=40, b=10))
-    st.plotly_chart(fig_map, use_container_width=True)
+    fig_network.update_traces(marker=dict(symbol='square', size=14, line=dict(width=1.5, color='#FFFFFF')))
+    fig_network.update_layout(
+        height=450,
+        margin=dict(l=0, r=0, t=35, b=0),
+        paper_bgcolor='rgba(0,0,0,0)',
+        geo=dict(
+            landcolor='#FDFBF7',
+            lakecolor='#E0F2FE',
+            coastlinecolor='#CBD5E1',
+            countrycolor='#CBD5E1'
+        )
+    )
+    st.plotly_chart(fig_network, use_container_width=True)
 
 # Footer
 st.markdown("---")
 st.markdown("""
-<div style="text-align: center; color: #78716C; font-size: 13px;">
-    Unified Mentor Data Science Internship Project 2 | Nassau Candy Distributor Optimization System<br>
-    Built with Python, Scikit-Learn, Plotly & Streamlit
+<div style="display:flex; justify-content:space-between; font-size:11px; color:#786858; font-family:'JetBrains Mono', monospace;">
+    <span>NASSAU CANDY DISTRIBUTOR // SUPPLY CHAIN OPTIMIZATION PLATFORM</span>
+    <span>DECISION INTELLIGENCE SYSTEM // UNIFIED MENTOR RESEARCH</span>
 </div>
 """, unsafe_allow_html=True)

@@ -124,3 +124,4 @@ Open your browser and navigate to `http://localhost:8502`.
 
 ## 📜 Citation & Credits
 Developed as part of the Unified Mentor Data Science Internship program. Dataset provided courtesy of Nassau Candy Distributor.
+

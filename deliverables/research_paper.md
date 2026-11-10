@@ -193,3 +193,4 @@ This project transitions Nassau Candy Distributor from legacy, static factory as
 3. Hastie, T., Tibshirani, R., & Friedman, J. (2009). *The Elements of Statistical Learning: Data Mining, Inference, and Prediction*. Springer.
 4. Nassau Candy Distributor Supply Chain Records, Unified Mentor Repository (2024).
 5. Sinnott, R. W. (1984). Virtues of the Haversine. *Sky and Telescope*, 68(2), 159.
+

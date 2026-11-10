@@ -86,3 +86,4 @@
 > "In conclusion, this project elevates Nassau Candy from static, legacy rules to intelligent, prescriptive decision-making. By implementing these top factory reallocations, Nassau Candy can shorten delivery lead times by 18.4%, save thousands of transit kilometers, and safeguard operating margins.
 > 
 > Thank you so much for your time and consideration!"
+

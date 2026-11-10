@@ -78,3 +78,4 @@ def simulate_product_factory_assignment(df_clean, model, product_name, candidate
         'confidence_score': confidence,
         'is_current': (current_factory == candidate_factory)
     }
+

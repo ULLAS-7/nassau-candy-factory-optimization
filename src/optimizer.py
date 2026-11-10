@@ -84,3 +84,4 @@ def compute_optimization_kpis(ranked_df):
         'improvable_products_count': improvable_products,
         'total_products_count': total_products
     }
+

@@ -58,3 +58,4 @@ To empower operational leaders, we deployed an interactive Streamlit application
 1. **Immediate (30–60 Days)**: Trial reallocation of Midwest & Atlantic shipments of *Wonka Bar - Milk Chocolate* to *The Other Factory* (Memphis, TN).
 2. **Intermediate (60–120 Days)**: Reallocate *Nutty Crunch Surprise* manufacturing capacity to *Secret Factory* (Rock Island, IL) to eliminate western trans-continental freight.
 3. **Long-Term (180+ Days)**: Integrate the predictive lead time API directly into customer order management for automated dynamic fulfillment dispatch.
+

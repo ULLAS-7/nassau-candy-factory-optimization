@@ -2,6 +2,7 @@
 Nassau Candy Distributor | Factory Reallocation & Shipping Optimization Platform
 Decision Intelligence & Spatial Network Optimization System
 Developed for Unified Mentor Data Science Internship
+Includes Dynamic Light & Dark Theme Modes and Responsive Collision-Free Layouts.
 """
 
 import streamlit as st
@@ -34,156 +35,194 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Confectionery Artisanal Palette
-CONFECTION_COLORS = {
-    'cacao_dark': '#1C130E',
-    'cacao_card': '#2A1D15',
-    'praline_amber': '#C88A35',
-    'creme_bg': '#FAF7F2',
-    'surface_white': '#FFFFFF',
-    'pistachio_green': '#1E5238',
-    'berry_crimson': '#A82828',
-    'border_subtle': '#E8DEC8',
-    'text_primary': '#1C130E',
-    'text_muted': '#786858'
-}
+# ----------------- SIDEBAR CONTROLS & THEME TOGGLE -----------------
+st.sidebar.markdown("### OPTIMIZATION PARAMETERS")
+theme_choice = st.sidebar.radio(
+    "Interface Theme",
+    ["☀️ Light Mode", "🌙 Dark Mode"],
+    index=0,
+    horizontal=True,
+    help="Toggle between artisanal parchment and dark espresso command mode."
+)
+is_dark = ("Dark" in theme_choice)
+
+# Dynamic Confectionery Palette
+if is_dark:
+    bg_color = "#120E0B"
+    card_bg = "#1E1712"
+    text_primary = "#FAF7F2"
+    text_secondary = "#B8A89A"
+    border_color = "#382920"
+    header_bg = "#0C0907"
+    amber_accent = "#E5B066"
+    tab_active_bg = "#E5B066"
+    tab_active_text = "#120E0B"
+    grid_color = "#2E211A"
+    map_land = "#1E1712"
+    map_ocean = "#0D0907"
+    map_coast = "#4A382C"
+else:
+    bg_color = "#FAF7F2"
+    card_bg = "#FFFFFF"
+    text_primary = "#1C130E"
+    text_secondary = "#786858"
+    border_color = "#E8DEC8"
+    header_bg = "#1C130E"
+    amber_accent = "#C88A35"
+    tab_active_bg = "#1C130E"
+    tab_active_text = "#FFFFFF"
+    grid_color = "#E8DEC8"
+    map_land = "#FDFBF7"
+    map_ocean = "#E0F2FE"
+    map_coast = "#CBD5E1"
 
 FONT_SERIF = "'Fraunces', 'Cinzel', Georgia, serif"
 FONT_SANS = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif"
 FONT_MONO = "'JetBrains Mono', 'Space Grotesk', monospace"
 
-# Custom Styling
+# Custom Responsive Anti-Collision CSS
 st.markdown(f"""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
-    html, body, [class*="css"] {{
+    html, body, [class*="css"], .stApp {{
         font-family: {FONT_SANS};
-        color: {CONFECTION_COLORS['text_primary']};
-        background-color: {CONFECTION_COLORS['creme_bg']};
+        color: {text_primary} !important;
+        background-color: {bg_color} !important;
     }}
 
     /* Top Executive Command Header */
     .cacao-header {{
-        background: {CONFECTION_COLORS['cacao_dark']};
-        border-bottom: 3px solid {CONFECTION_COLORS['praline_amber']};
-        padding: 18px 26px;
-        border-radius: 4px;
-        margin-bottom: 22px;
+        background: {header_bg};
+        border-bottom: 3px solid {amber_accent};
+        padding: 16px 22px;
+        border-radius: 6px;
+        margin-bottom: 18px;
         display: flex;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
+        gap: 12px;
+        min-width: 0;
     }}
     .cacao-title {{
         color: #FFFFFF;
         font-family: {FONT_SERIF};
         font-weight: 700;
-        font-size: 20px;
+        font-size: 19px;
         letter-spacing: 0.5px;
     }}
     .cacao-subtitle {{
         color: #C8B9A6;
-        font-size: 11px;
-        letter-spacing: 1.2px;
+        font-size: 10.5px;
+        letter-spacing: 1px;
         font-family: {FONT_MONO};
         margin-top: 3px;
     }}
     .cacao-chip {{
-        background: rgba(200, 138, 53, 0.15);
-        border: 1px solid {CONFECTION_COLORS['praline_amber']};
+        background: rgba(200, 138, 53, 0.18);
+        border: 1px solid {amber_accent};
         color: #F3E5D8;
-        font-size: 11px;
-        padding: 4px 10px;
-        border-radius: 3px;
+        font-size: 10.5px;
+        padding: 3px 8px;
+        border-radius: 4px;
         font-family: {FONT_MONO};
+        white-space: nowrap;
     }}
 
     /* Metric Tiles */
     .metric-tile {{
-        background: {CONFECTION_COLORS['surface_white']};
-        border: 1px solid {CONFECTION_COLORS['border_subtle']};
+        background: {card_bg};
+        border: 1px solid {border_color};
         border-radius: 6px;
-        padding: 16px 20px;
-        box-shadow: 0 1px 3px rgba(28, 19, 14, 0.04);
+        padding: 14px 18px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
         margin-bottom: 12px;
+        min-width: 0;
+        overflow: hidden;
     }}
     .metric-tile-label {{
-        font-size: 11px;
+        font-size: 10.5px;
         text-transform: uppercase;
-        letter-spacing: 1px;
-        color: {CONFECTION_COLORS['text_muted']};
+        letter-spacing: 0.8px;
+        color: {text_secondary};
         font-weight: 600;
         margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }}
     .metric-tile-value {{
-        font-size: 28px;
+        font-size: 26px;
         font-weight: 800;
-        color: {CONFECTION_COLORS['cacao_dark']};
+        color: {text_primary};
         font-family: {FONT_MONO};
         letter-spacing: -0.5px;
         line-height: 1.1;
     }}
     .metric-tile-delta {{
-        font-size: 10px;
+        font-size: 9.5px;
         font-weight: 700;
         padding: 2px 6px;
         border-radius: 3px;
         display: inline-block;
         margin-top: 6px;
         font-family: {FONT_MONO};
+        white-space: nowrap;
     }}
     .delta-gain {{
-        background: #E8F5E9;
-        color: #1B5E20;
+        background: {'#064E3B' if is_dark else '#E8F5E9'};
+        color: {'#6EE7B7' if is_dark else '#1B5E20'};
     }}
     .delta-neutral {{
-        background: #FFF8E1;
-        color: #E65100;
+        background: {'#451A03' if is_dark else '#FFF8E1'};
+        color: {'#FCD34D' if is_dark else '#E65100'};
     }}
 
     /* Tab Design */
     .stTabs [data-baseweb="tab-list"] {{
-        gap: 8px;
-        border-bottom: 1px solid {CONFECTION_COLORS['border_subtle']};
+        gap: 6px;
+        border-bottom: 1px solid {border_color};
         padding-bottom: 4px;
+        flex-wrap: wrap;
     }}
     .stTabs [data-baseweb="tab"] {{
-        height: 42px;
+        height: 40px;
         border-radius: 4px;
-        padding: 0 16px;
-        color: {CONFECTION_COLORS['text_muted']};
+        padding: 0 14px;
+        color: {text_secondary} !important;
         font-weight: 600;
-        font-size: 13px;
-        letter-spacing: 0.3px;
+        font-size: 12.5px;
+        letter-spacing: 0.2px;
         background: transparent;
         border: none;
     }}
     .stTabs [aria-selected="true"] {{
-        background: {CONFECTION_COLORS['cacao_dark']} !important;
-        color: #FFFFFF !important;
+        background: {tab_active_bg} !important;
+        color: {tab_active_text} !important;
     }}
 
     /* Editorial Insight Box */
     .insight-card {{
-        background: #FFFFFF;
-        border: 1px solid {CONFECTION_COLORS['border_subtle']};
-        border-left: 3px solid {CONFECTION_COLORS['praline_amber']};
+        background: {card_bg};
+        border: 1px solid {border_color};
+        border-left: 3px solid {amber_accent};
         padding: 16px 20px;
         border-radius: 4px;
         margin: 14px 0;
+        min-width: 0;
     }}
     .insight-title {{
         font-family: {FONT_SERIF};
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 700;
-        color: {CONFECTION_COLORS['cacao_dark']};
+        color: {text_primary};
         margin-bottom: 4px;
     }}
     .insight-text {{
         font-size: 12.5px;
-        color: #4A3E36;
-        line-height: 1.5;
+        color: {text_secondary};
+        line-height: 1.55;
     }}
 </style>
 """, unsafe_allow_html=True)
@@ -208,7 +247,7 @@ st.markdown("""
         <div class="cacao-title">NASSAU CANDY DISTRIBUTOR</div>
         <div class="cacao-subtitle">FACTORY REALLOCATION &amp; SHIPPING OPTIMIZATION RECOMMENDATION SYSTEM</div>
     </div>
-    <div style="display:flex; gap:12px; align-items:center;">
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
         <span class="cacao-chip">5 MANUFACTURING PLANTS</span>
         <span class="cacao-chip">15 PRODUCT LINES</span>
         <span class="cacao-chip">10,194 SHIPMENT LOGS</span>
@@ -218,7 +257,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ----------------- SIDEBAR CONTROLS -----------------
-st.sidebar.markdown("### OPTIMIZATION PARAMETERS")
 st.sidebar.markdown("<p style='font-size:11px; color:#786858;'>Configure target confectionery product and spatial priorities.</p>", unsafe_allow_html=True)
 
 all_products = sorted(df_clean['Product Name'].unique())
@@ -323,13 +361,13 @@ with tab1:
             color='candidate_factory',
             text=sim_table['simulated_lead_time'].apply(lambda x: f"{x:.2f} Days"),
             title=f"Predicted Shipping Duration Across 5 Plants for {selected_product}",
-            color_discrete_sequence=['#C88A35', '#2B1810', '#1E5238', '#A82828', '#64748B']
+            color_discrete_sequence=['#C88A35', '#2B1810', '#1E5238', '#A82828', '#64748B'] if not is_dark else ['#E5B066', '#A3773E', '#34D399', '#F87171', '#94A3B8']
         )
         current_baseline = sim_table[sim_table['is_current']]['current_lead_time'].iloc[0]
         fig_sim.add_hline(
             y=current_baseline,
             line_dash="dot",
-            line_color="#A82828",
+            line_color="#DC2626" if not is_dark else "#F87171",
             line_width=2,
             annotation_text=f"Current Baseline ({current_baseline:.2f} Days)",
             annotation_position="top right"
@@ -337,11 +375,17 @@ with tab1:
         fig_sim.update_layout(
             paper_bgcolor='rgba(0,0,0,0)',
             plot_bgcolor='rgba(0,0,0,0)',
-            height=360,
+            height=350,
             showlegend=False,
-            margin=dict(l=10, r=10, t=40, b=20),
-            xaxis=dict(showgrid=False, linecolor='#CBD5E1', title=""),
-            yaxis=dict(showgrid=True, gridcolor='#E2E8F0', title="Lead Time (Days)")
+            margin=dict(l=15, r=15, t=55, b=35),
+            title={
+                'text': f"Predicted Lead Time Across Plants: {selected_product}",
+                'font': {'family': FONT_SANS, 'size': 13, 'color': text_primary},
+                'x': 0.01,
+                'y': 0.96
+            },
+            xaxis=dict(showgrid=False, linecolor=border_color, tickfont=dict(color=text_secondary, size=10), title=""),
+            yaxis=dict(showgrid=True, gridcolor=grid_color, linecolor=border_color, tickfont=dict(color=text_secondary, size=10), title="Lead Time (Days)")
         )
         st.plotly_chart(fig_sim, use_container_width=True)
 
@@ -370,17 +414,23 @@ with tab2:
             x='Candidate_Factory',
             y='Distance_Reduction_Pct',
             color='Distance_Reduction_Pct',
-            color_continuous_scale=[[0.0, '#E8DEC8'], [1.0, '#C88A35']],
+            color_continuous_scale=[[0.0, '#E8DEC8' if not is_dark else '#2A1F18'], [1.0, amber_accent]],
             text=prod_scenarios['Distance_Reduction_Pct'].apply(lambda x: f"{x:+.1f}%"),
             title=f"Transit Distance Variance by Candidate Plant (% vs Current)"
         )
         fig_dist.update_layout(
             paper_bgcolor='rgba(0,0,0,0)',
             plot_bgcolor='rgba(0,0,0,0)',
-            height=340,
-            margin=dict(l=10, r=10, t=40, b=20),
-            xaxis=dict(title="", linecolor='#CBD5E1'),
-            yaxis=dict(title="Distance Reduction (%)", gridcolor='#E2E8F0')
+            height=350,
+            margin=dict(l=15, r=15, t=55, b=45),
+            title={
+                'text': f"Distance Variance vs Current Baseline: {selected_product}",
+                'font': {'family': FONT_SANS, 'size': 13, 'color': text_primary},
+                'x': 0.01,
+                'y': 0.96
+            },
+            xaxis=dict(title="", linecolor=border_color, tickfont=dict(color=text_secondary, size=10)),
+            yaxis=dict(title="Distance Reduction (%)", gridcolor=grid_color, tickfont=dict(color=text_secondary, size=10))
         )
         st.plotly_chart(fig_dist, use_container_width=True)
 
@@ -393,17 +443,32 @@ with tab2:
             hover_name='Product',
             size='Order_Count',
             title="Catalog-Wide Spatial Efficiency: Distance Reduction vs Lead Time Gain",
-            color_discrete_sequence=['#C88A35', '#2B1810', '#1E5238', '#A82828', '#64748B']
+            color_discrete_sequence=['#C88A35', '#2B1810', '#1E5238', '#A82828', '#64748B'] if not is_dark else ['#E5B066', '#A3773E', '#34D399', '#F87171', '#94A3B8']
         )
-        fig_scatter.add_hline(y=0, line_dash="dash", line_color="#94A3B8")
-        fig_scatter.add_vline(x=0, line_dash="dash", line_color="#94A3B8")
+        fig_scatter.add_hline(y=0, line_dash="dash", line_color=border_color)
+        fig_scatter.add_vline(x=0, line_dash="dash", line_color=border_color)
         fig_scatter.update_layout(
             paper_bgcolor='rgba(0,0,0,0)',
             plot_bgcolor='rgba(0,0,0,0)',
-            height=340,
-            margin=dict(l=10, r=10, t=40, b=20),
-            xaxis=dict(title="Distance Reduction (%)", gridcolor='#E2E8F0'),
-            yaxis=dict(title="Lead Time Reduction (%)", gridcolor='#E2E8F0')
+            height=350,
+            # Legend positioned cleanly below so it NEVER collides with title
+            margin=dict(l=15, r=15, t=55, b=65),
+            title={
+                'text': "Catalog-Wide Spatial Efficiency: Distance vs Lead Time Gain",
+                'font': {'family': FONT_SANS, 'size': 13, 'color': text_primary},
+                'x': 0.01,
+                'y': 0.96
+            },
+            xaxis=dict(title="Distance Reduction (%)", gridcolor=grid_color, tickfont=dict(color=text_secondary, size=10)),
+            yaxis=dict(title="Lead Time Reduction (%)", gridcolor=grid_color, tickfont=dict(color=text_secondary, size=10)),
+            legend=dict(
+                orientation="h",
+                yanchor="top",
+                y=-0.22,
+                xanchor="center",
+                x=0.5,
+                font=dict(size=9.5, color=text_secondary)
+            )
         )
         st.plotly_chart(fig_scatter, use_container_width=True)
 
@@ -425,7 +490,7 @@ with tab3:
         use_container_width=True
     )
 
-    st.markdown("""
+    st.markdown(f"""
     <div class="insight-card">
         <div class="insight-title">Executive Strategy: The Memphis Mid-South Consolidation</div>
         <div class="insight-text">
@@ -447,16 +512,25 @@ with tab4:
             values='Count',
             color='Status',
             color_discrete_map={
-                'Optimal / Gain': '#1E5238',
-                'Neutral / Marginal': '#C88A35',
-                'High Risk (Erosion)': '#A82828'
+                'Optimal / Gain': '#1E5238' if not is_dark else '#34D399',
+                'Neutral / Marginal': '#C88A35' if not is_dark else '#E5B066',
+                'High Risk (Erosion)': '#A82828' if not is_dark else '#F87171'
             },
             hole=0.5
         )
         fig_risk.update_layout(
             paper_bgcolor='rgba(0,0,0,0)',
-            height=280,
-            margin=dict(l=10, r=10, t=10, b=10)
+            height=300,
+            margin=dict(l=10, r=10, t=20, b=10),
+            showlegend=True,
+            legend=dict(
+                orientation="h",
+                yanchor="top",
+                y=-0.15,
+                xanchor="center",
+                x=0.5,
+                font=dict(size=10, color=text_secondary)
+            )
         )
         st.plotly_chart(fig_risk, use_container_width=True)
 
@@ -478,7 +552,7 @@ with tab4:
 
     st.markdown("#### Predictive Regressor Validation Metrics")
     b_df = pd.DataFrame(benchmarks).T
-    st.dataframe(b_df.style.format("{:.4f}").highlight_min(subset=['RMSE', 'MAE'], color='#D1FAE5').highlight_max(subset=['R2'], color='#D1FAE5'), use_container_width=True)
+    st.dataframe(b_df.style.format("{:.4f}").highlight_min(subset=['RMSE', 'MAE'], color='#065F46' if is_dark else '#D1FAE5').highlight_max(subset=['R2'], color='#065F46' if is_dark else '#D1FAE5'), use_container_width=True)
 
 # ----------------- TAB 5: CONTINENTAL NETWORK TOPOLOGY -----------------
 with tab5:
@@ -504,26 +578,40 @@ with tab5:
         title="Nassau Candy 5 Manufacturing Plants Network (Continental US)",
         projection="albers usa",
         color='Factory',
-        color_discrete_sequence=['#C88A35', '#2B1810', '#1E5238', '#A82828', '#64748B']
+        color_discrete_sequence=['#C88A35', '#2B1810', '#1E5238', '#A82828', '#64748B'] if not is_dark else ['#E5B066', '#A3773E', '#34D399', '#F87171', '#94A3B8']
     )
-    fig_network.update_traces(marker=dict(symbol='square', size=14, line=dict(width=1.5, color='#FFFFFF')))
+    fig_network.update_traces(marker=dict(symbol='square', size=14, line=dict(width=1.5, color='#FFFFFF' if not is_dark else '#120E0B')))
     fig_network.update_layout(
         height=450,
-        margin=dict(l=0, r=0, t=35, b=0),
+        margin=dict(l=0, r=0, t=45, b=0),
         paper_bgcolor='rgba(0,0,0,0)',
+        title={
+            'text': "Nassau Candy 5 Manufacturing Plants Network (Continental US)",
+            'font': {'family': FONT_SANS, 'size': 13, 'color': text_primary},
+            'x': 0.01,
+            'y': 0.96
+        },
         geo=dict(
-            landcolor='#FDFBF7',
-            lakecolor='#E0F2FE',
-            coastlinecolor='#CBD5E1',
-            countrycolor='#CBD5E1'
+            landcolor=map_land,
+            lakecolor=map_ocean,
+            coastlinecolor=map_coast,
+            countrycolor=map_coast
+        ),
+        legend=dict(
+            orientation="h",
+            yanchor="top",
+            y=-0.12,
+            xanchor="center",
+            x=0.5,
+            font=dict(size=10, color=text_secondary)
         )
     )
     st.plotly_chart(fig_network, use_container_width=True)
 
 # Footer
 st.markdown("---")
-st.markdown("""
-<div style="display:flex; justify-content:space-between; font-size:11px; color:#786858; font-family:'JetBrains Mono', monospace;">
+st.markdown(f"""
+<div style="display:flex; justify-content:space-between; font-size:11px; color:{text_secondary}; font-family:'JetBrains Mono', monospace; flex-wrap:wrap; gap:8px;">
     <span>NASSAU CANDY DISTRIBUTOR // SUPPLY CHAIN OPTIMIZATION PLATFORM</span>
     <span>DECISION INTELLIGENCE SYSTEM // UNIFIED MENTOR RESEARCH</span>
 </div>

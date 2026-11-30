@@ -111,6 +111,7 @@ def load_and_prepare_nassau_data(filepath=None):
     """
     if filepath is None:
         potential_paths = [
+            os.path.join(os.path.dirname(__file__), '..', 'data', 'project2_dataset.csv'),
             os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'project2_dataset.csv'),
             os.path.join('data', 'project2_dataset.csv'),
             'project2_dataset.csv'

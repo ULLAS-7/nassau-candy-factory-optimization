@@ -2,7 +2,8 @@
 Nassau Candy Distributor | Factory Reallocation & Shipping Optimization Platform
 Decision Intelligence & Spatial Network Optimization System
 Developed for Unified Mentor Data Science Internship
-Includes Dynamic Light & Dark Theme Modes and Responsive Collision-Free Layouts.
+Features authentic GlassyUI glassmorphism design (inspired by alexburlis/glassyui)
+with hardware-accelerated backdrop blur, specular rims, and adaptive Light/Dark themes.
 """
 
 import streamlit as st
@@ -35,52 +36,81 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ----------------- SIDEBAR CONTROLS & THEME TOGGLE -----------------
+# ----------------- SIDEBAR THEME SWITCHER -----------------
 st.sidebar.markdown("### OPTIMIZATION PARAMETERS")
 theme_choice = st.sidebar.radio(
     "Interface Theme",
-    ["☀️ Light Mode", "🌙 Dark Mode"],
+    ["☀️ Glassy Parchment", "🌙 Glassy Espresso"],
     index=0,
     horizontal=True,
-    help="Toggle between artisanal parchment and dark espresso command mode."
+    help="Toggle between artisanal parchment glass and deep roasted espresso glass."
 )
-is_dark = ("Dark" in theme_choice)
+is_dark = ("Espresso" in theme_choice or "Dark" in theme_choice)
 
-# Dynamic Confectionery Palette
+# ----------------- GLASSYUI TOKENS FOR CONFECTIONERY DESIGN -----------------
 if is_dark:
-    bg_color = "#120E0B"
-    card_bg = "#1E1712"
+    # Deep Roasted Espresso Glass
+    mesh_bg = """
+        radial-gradient(at 10% 10%, rgba(90, 48, 26, 0.45) 0px, transparent 50%),
+        radial-gradient(at 90% 90%, rgba(200, 138, 53, 0.28) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(42, 29, 21, 0.35) 0px, transparent 60%),
+        #0F0B08
+    """
+    glass_card_bg = "rgba(30, 20, 15, 0.65)"
+    glass_card_border = "1px solid rgba(229, 176, 102, 0.22)"
+    glass_card_shadow = "0 8px 32px 0 rgba(0, 0, 0, 0.45), inset 0 1px 1px 0 rgba(255, 255, 255, 0.12)"
+    glass_header_bg = "rgba(22, 14, 10, 0.80)"
+    glass_header_border = "1px solid rgba(200, 138, 53, 0.45)"
     text_primary = "#FAF7F2"
     text_secondary = "#B8A89A"
-    border_color = "#382920"
-    header_bg = "#0C0907"
     amber_accent = "#E5B066"
-    tab_active_bg = "#E5B066"
-    tab_active_text = "#120E0B"
+    tab_active_bg = "rgba(229, 176, 102, 0.25)"
+    tab_active_border = "1px solid #E5B066"
+    tab_active_text = "#E5B066"
     grid_color = "#2E211A"
     map_land = "#1E1712"
     map_ocean = "#0D0907"
     map_coast = "#4A382C"
+    delta_gain_bg = "rgba(6, 78, 59, 0.45)"
+    delta_gain_border = "1px solid rgba(52, 211, 153, 0.4)"
+    delta_gain_text = "#6EE7B7"
+    delta_neu_bg = "rgba(120, 53, 15, 0.45)"
+    delta_neu_border = "1px solid rgba(251, 191, 36, 0.4)"
+    delta_neu_text = "#FCD34D"
 else:
-    bg_color = "#FAF7F2"
-    card_bg = "#FFFFFF"
+    # Luminous Honey Parchment Glass
+    mesh_bg = """
+        radial-gradient(at 10% 5%, rgba(254, 243, 199, 0.70) 0px, transparent 55%),
+        radial-gradient(at 90% 95%, rgba(234, 217, 196, 0.70) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(245, 235, 224, 0.60) 0px, transparent 50%),
+        #FAF7F2
+    """
+    glass_card_bg = "rgba(255, 255, 255, 0.68)"
+    glass_card_border = "1px solid rgba(255, 255, 255, 0.90)"
+    glass_card_shadow = "0 8px 32px 0 rgba(28, 19, 14, 0.08), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95)"
+    glass_header_bg = "rgba(28, 19, 14, 0.92)"
+    glass_header_border = "1px solid rgba(200, 138, 53, 0.65)"
     text_primary = "#1C130E"
     text_secondary = "#786858"
-    border_color = "#E8DEC8"
-    header_bg = "#1C130E"
     amber_accent = "#C88A35"
-    tab_active_bg = "#1C130E"
+    tab_active_bg = "rgba(28, 19, 14, 0.90)"
+    tab_active_border = "1px solid #1C130E"
     tab_active_text = "#FFFFFF"
     grid_color = "#E8DEC8"
     map_land = "#FDFBF7"
     map_ocean = "#E0F2FE"
     map_coast = "#CBD5E1"
+    delta_gain_bg = "rgba(232, 245, 233, 0.85)"
+    delta_gain_border = "1px solid #A5D6A7"
+    delta_gain_text = "#1B5E20"
+    delta_neu_bg = "rgba(255, 248, 225, 0.85)"
+    delta_neu_border = "1px solid #FFE082"
+    delta_neu_text = "#E65100"
 
 FONT_SERIF = "'Fraunces', 'Cinzel', Georgia, serif"
 FONT_SANS = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif"
 FONT_MONO = "'JetBrains Mono', 'Space Grotesk', monospace"
 
-# Custom Responsive Anti-Collision CSS
 st.markdown(f"""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
@@ -88,16 +118,30 @@ st.markdown(f"""
     html, body, [class*="css"], .stApp {{
         font-family: {FONT_SANS};
         color: {text_primary} !important;
-        background-color: {bg_color} !important;
+        background: {mesh_bg} !important;
+        background-attachment: fixed !important;
     }}
 
-    /* Top Executive Command Header */
-    .cacao-header {{
-        background: {header_bg};
+    /* Glassy Sidebar */
+    [data-testid="stSidebar"] {{
+        background: {glass_card_bg} !important;
+        backdrop-filter: blur(18px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+        border-right: {glass_card_border} !important;
+        box-shadow: {glass_card_shadow} !important;
+    }}
+
+    /* Top Glassy Confectionery Header */
+    .glass-cacao-header {{
+        background: {glass_header_bg};
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        border: {glass_header_border};
         border-bottom: 3px solid {amber_accent};
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.28), inset 0 1px 1px 0 rgba(255, 255, 255, 0.2);
         padding: 16px 22px;
-        border-radius: 6px;
-        margin-bottom: 18px;
+        border-radius: 8px;
+        margin-bottom: 20px;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -119,27 +163,37 @@ st.markdown(f"""
         font-family: {FONT_MONO};
         margin-top: 3px;
     }}
-    .cacao-chip {{
-        background: rgba(200, 138, 53, 0.18);
-        border: 1px solid {amber_accent};
-        color: #F3E5D8;
+    .glass-cacao-chip {{
+        background: rgba(200, 138, 53, 0.22);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(229, 176, 102, 0.5);
+        color: #FDF3E7;
         font-size: 10.5px;
-        padding: 3px 8px;
+        padding: 3px 9px;
         border-radius: 4px;
         font-family: {FONT_MONO};
         white-space: nowrap;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }}
 
-    /* Metric Tiles */
-    .metric-tile {{
-        background: {card_bg};
-        border: 1px solid {border_color};
-        border-radius: 6px;
-        padding: 14px 18px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-        margin-bottom: 12px;
+    /* Glassy Metric Tiles */
+    .glass-metric-tile {{
+        background: {glass_card_bg};
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        border: {glass_card_border};
+        border-radius: 8px;
+        padding: 16px 18px;
+        margin-bottom: 14px;
+        box-shadow: {glass_card_shadow};
         min-width: 0;
         overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }}
+    .glass-metric-tile:hover {{
+        transform: translateY(-2px);
+        box-shadow: 0 12px 36px 0 rgba(28, 19, 14, 0.18), inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
     }}
     .metric-tile-label {{
         font-size: 10.5px;
@@ -153,42 +207,49 @@ st.markdown(f"""
         text-overflow: ellipsis;
     }}
     .metric-tile-value {{
-        font-size: 26px;
+        font-size: 27px;
         font-weight: 800;
         color: {text_primary};
         font-family: {FONT_MONO};
         letter-spacing: -0.5px;
         line-height: 1.1;
     }}
-    .metric-tile-delta {{
+    .glass-metric-delta {{
         font-size: 9.5px;
         font-weight: 700;
-        padding: 2px 6px;
-        border-radius: 3px;
+        padding: 2.5px 7px;
+        border-radius: 4px;
         display: inline-block;
         margin-top: 6px;
         font-family: {FONT_MONO};
         white-space: nowrap;
     }}
     .delta-gain {{
-        background: {'#064E3B' if is_dark else '#E8F5E9'};
-        color: {'#6EE7B7' if is_dark else '#1B5E20'};
+        background: {delta_gain_bg};
+        border: {delta_gain_border};
+        color: {delta_gain_text};
     }}
     .delta-neutral {{
-        background: {'#451A03' if is_dark else '#FFF8E1'};
-        color: {'#FCD34D' if is_dark else '#E65100'};
+        background: {delta_neu_bg};
+        border: {delta_neu_border};
+        color: {delta_neu_text};
     }}
 
-    /* Tab Design */
+    /* Glassy Tabs */
     .stTabs [data-baseweb="tab-list"] {{
+        background: {glass_card_bg};
+        backdrop-filter: blur(12px) saturate(180%);
+        -webkit-backdrop-filter: blur(12px) saturate(180%);
+        border: {glass_card_border};
+        border-radius: 8px;
+        padding: 4px 6px;
         gap: 6px;
-        border-bottom: 1px solid {border_color};
-        padding-bottom: 4px;
+        box-shadow: {glass_card_shadow};
         flex-wrap: wrap;
     }}
     .stTabs [data-baseweb="tab"] {{
-        height: 40px;
-        border-radius: 4px;
+        height: 38px;
+        border-radius: 6px;
         padding: 0 14px;
         color: {text_secondary} !important;
         font-weight: 600;
@@ -196,20 +257,26 @@ st.markdown(f"""
         letter-spacing: 0.2px;
         background: transparent;
         border: none;
+        transition: all 0.2s ease;
     }}
     .stTabs [aria-selected="true"] {{
         background: {tab_active_bg} !important;
+        border: {tab_active_border} !important;
         color: {tab_active_text} !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
     }}
 
-    /* Editorial Insight Box */
-    .insight-card {{
-        background: {card_bg};
-        border: 1px solid {border_color};
-        border-left: 3px solid {amber_accent};
+    /* Glassy Insight Card */
+    .glass-insight-card {{
+        background: {glass_card_bg};
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        border: {glass_card_border};
+        border-left: 4px solid {amber_accent};
         padding: 16px 20px;
-        border-radius: 4px;
-        margin: 14px 0;
+        border-radius: 8px;
+        margin: 16px 0;
+        box-shadow: {glass_card_shadow};
         min-width: 0;
     }}
     .insight-title {{
@@ -217,12 +284,34 @@ st.markdown(f"""
         font-size: 13.5px;
         font-weight: 700;
         color: {text_primary};
-        margin-bottom: 4px;
+        margin-bottom: 5px;
     }}
     .insight-text {{
         font-size: 12.5px;
         color: {text_secondary};
-        line-height: 1.55;
+        line-height: 1.6;
+    }}
+
+    /* Glassy Button */
+    .stButton > button {{
+        background: {glass_card_bg} !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid rgba(200, 138, 53, 0.5) !important;
+        color: {text_primary} !important;
+        font-weight: 700 !important;
+        font-size: 12px !important;
+        letter-spacing: 0.8px !important;
+        border-radius: 6px !important;
+        padding: 10px 20px !important;
+        box-shadow: 0 4px 16px 0 rgba(200, 138, 53, 0.2), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25) !important;
+        transition: all 0.25s ease !important;
+    }}
+    .stButton > button:hover {{
+        background: rgba(200, 138, 53, 0.85) !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 6px 20px 0 rgba(200, 138, 53, 0.45) !important;
+        transform: translateY(-1px) !important;
     }}
 </style>
 """, unsafe_allow_html=True)
@@ -242,16 +331,16 @@ except Exception as err:
 
 # ----------------- TOP CONFECTIONERY BRANDING -----------------
 st.markdown("""
-<div class="cacao-header">
+<div class="glass-cacao-header">
     <div>
         <div class="cacao-title">NASSAU CANDY DISTRIBUTOR</div>
         <div class="cacao-subtitle">FACTORY REALLOCATION &amp; SHIPPING OPTIMIZATION RECOMMENDATION SYSTEM</div>
     </div>
     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <span class="cacao-chip">5 MANUFACTURING PLANTS</span>
-        <span class="cacao-chip">15 PRODUCT LINES</span>
-        <span class="cacao-chip">10,194 SHIPMENT LOGS</span>
-        <span class="cacao-chip">HAVERSINE SPATIAL ENGINE</span>
+        <span class="glass-cacao-chip">5 MANUFACTURING PLANTS</span>
+        <span class="glass-cacao-chip">15 PRODUCT LINES</span>
+        <span class="glass-cacao-chip">10,194 SHIPMENT LOGS</span>
+        <span class="glass-cacao-chip">HAVERSINE SPATIAL ENGINE</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -283,42 +372,42 @@ df_filtered = df_clean[
 ranked_scenarios = rank_factory_reallocations(scenarios_df, weight_speed=speed_weight, weight_profit=profit_weight)
 kpis = compute_optimization_kpis(ranked_scenarios)
 
-# ----------------- EXECUTIVE KPI STRIP -----------------
+# ----------------- EXECUTIVE GLASSY KPI STRIP -----------------
 col_k1, col_k2, col_k3, col_k4 = st.columns(4)
 
 with col_k1:
     st.markdown(f"""
-    <div class="metric-tile">
+    <div class="glass-metric-tile">
         <div class="metric-tile-label">Mean Lead Time Gain</div>
         <div class="metric-tile-value">+{kpis['avg_lead_reduction_pct']:.1f}%</div>
-        <span class="metric-tile-delta delta-gain">ACROSS IMPROVABLE ROUTES</span>
+        <span class="glass-metric-delta delta-gain">ACROSS IMPROVABLE ROUTES</span>
     </div>
     """, unsafe_allow_html=True)
 
 with col_k2:
     st.markdown(f"""
-    <div class="metric-tile">
+    <div class="glass-metric-tile">
         <div class="metric-tile-label">Freight Margin Stability</div>
         <div class="metric-tile-value">{kpis['profit_stability_pct']:.1f}%</div>
-        <span class="metric-tile-delta delta-gain">+ TON-MILE FUEL SAVINGS</span>
+        <span class="glass-metric-delta delta-gain">+ TON-MILE FUEL SAVINGS</span>
     </div>
     """, unsafe_allow_html=True)
 
 with col_k3:
     st.markdown(f"""
-    <div class="metric-tile">
+    <div class="glass-metric-tile">
         <div class="metric-tile-label">Scenario Reliability</div>
         <div class="metric-tile-value">{kpis['avg_confidence_score']:.1f}%</div>
-        <span class="metric-tile-delta delta-gain">PREDICTION FIDELITY</span>
+        <span class="glass-metric-delta delta-gain">PREDICTION FIDELITY</span>
     </div>
     """, unsafe_allow_html=True)
 
 with col_k4:
     st.markdown(f"""
-    <div class="metric-tile">
+    <div class="glass-metric-tile">
         <div class="metric-tile-label">Reallocation Scope</div>
         <div class="metric-tile-value">{kpis['improvable_products_count']}/{kpis['total_products_count']}</div>
-        <span class="metric-tile-delta delta-neutral">{kpis['recommendation_coverage_pct']:.0f}% CATALOG COVERAGE</span>
+        <span class="glass-metric-delta delta-neutral">{kpis['recommendation_coverage_pct']:.0f}% CATALOG COVERAGE</span>
     </div>
     """, unsafe_allow_html=True)
 
@@ -337,7 +426,7 @@ with tab1:
     prod_orders = len(df_clean[df_clean['Product Name'] == selected_product])
     
     st.markdown(f"""
-    <div class="insight-card">
+    <div class="glass-insight-card">
         <div class="insight-title">Active Product Baseline: {selected_product}</div>
         <div class="insight-text">
             Currently manufactured at: <b>{current_factory}</b> | Historical Orders: <b>{prod_orders:,}</b>
@@ -491,7 +580,7 @@ with tab3:
     )
 
     st.markdown(f"""
-    <div class="insight-card">
+    <div class="glass-insight-card">
         <div class="insight-title">Executive Strategy: The Memphis Mid-South Consolidation</div>
         <div class="insight-text">
             Reassigning high-volume product lines like <b>Wonka Bar - Milk Chocolate</b> (currently at Wicked Choccy's, Savannah GA) to <b>The Other Factory in Memphis, TN</b> captures significant geographic centrality. Memphis reduces trans-continental cross-shipping distances by an average of <b>680 km per order</b>, delivering an 18.3% fulfillment speed improvement without requiring manufacturing expansion.
@@ -613,6 +702,6 @@ st.markdown("---")
 st.markdown(f"""
 <div style="display:flex; justify-content:space-between; font-size:11px; color:{text_secondary}; font-family:'JetBrains Mono', monospace; flex-wrap:wrap; gap:8px;">
     <span>NASSAU CANDY DISTRIBUTOR // SUPPLY CHAIN OPTIMIZATION PLATFORM</span>
-    <span>DECISION INTELLIGENCE SYSTEM // UNIFIED MENTOR RESEARCH</span>
+    <span>GLASSYUI ENGINE // UNIFIED MENTOR RESEARCH</span>
 </div>
 """, unsafe_allow_html=True)

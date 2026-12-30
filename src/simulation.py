@@ -28,7 +28,6 @@ def simulate_product_factory_assignment(df_clean, model, product_name, candidate
         return None
 
     current_factory = prod_df['Factory'].iloc[0]
-    curr_lead_mean = prod_df['Lead_Time_Days'].mean()
     curr_dist_mean = prod_df['Distance_KM'].mean()
     curr_profit = prod_df['Gross Profit'].sum()
     order_count = len(prod_df)
@@ -40,17 +39,13 @@ def simulate_product_factory_assignment(df_clean, model, product_name, candidate
     )
     new_dist_mean = new_distances.mean()
 
-    # Create simulation feature set
-    sim_features = prod_df[['Product Name', 'Region', 'Ship Mode', 'Units', 'Cost', 'Sales']].copy()
-    sim_features['Factory'] = candidate_factory
+    # Same orders, new origin plant: only the shipping distance changes
+    sim_features = prod_df[['Product Name', 'Region', 'Ship Mode', 'Distance_KM', 'Units', 'Cost', 'Sales']].copy()
+
+    # Compare model against model, so fit error on the baseline is not counted as a gain
+    curr_lead_mean = float(model.predict(sim_features).mean())
     sim_features['Distance_KM'] = new_distances
-
-    # Reorder columns to match pipeline expectation
-    cols_order = ['Product Name', 'Factory', 'Region', 'Ship Mode', 'Distance_KM', 'Units', 'Cost', 'Sales']
-    sim_features = sim_features[cols_order]
-
-    predicted_leads = model.predict(sim_features)
-    predicted_lead_mean = max(0.5, float(predicted_leads.mean()))
+    predicted_lead_mean = max(0.5, float(model.predict(sim_features).mean()))
 
     lead_reduction_pct = ((curr_lead_mean - predicted_lead_mean) / max(curr_lead_mean, 0.1)) * 100.0
     distance_reduction_pct = ((curr_dist_mean - new_dist_mean) / max(curr_dist_mean, 1.0)) * 100.0
@@ -59,8 +54,6 @@ def simulate_product_factory_assignment(df_clean, model, product_name, candidate
     freight_savings = (curr_dist_mean - new_dist_mean) * 0.04 * (order_count / 100.0)
     simulated_profit = curr_profit + freight_savings
     profit_stability = (simulated_profit / max(curr_profit, 1.0)) * 100.0
-
-    confidence = min(98.5, max(60.0, 100.0 - (abs(predicted_lead_mean - curr_lead_mean) * 8.0)))
 
     return {
         'product': product_name,
@@ -75,7 +68,6 @@ def simulate_product_factory_assignment(df_clean, model, product_name, candidate
         'distance_reduction_pct': distance_reduction_pct,
         'freight_savings': freight_savings,
         'profit_stability': profit_stability,
-        'confidence_score': confidence,
         'is_current': (current_factory == candidate_factory)
     }
 

@@ -68,6 +68,8 @@ if is_dark:
     tab_active_border = "1px solid #E5B066"
     tab_active_text = "#E5B066"
     grid_color = "#2E211A"
+    border_color = "#4A382C"
+    table_filter = "invert(1) hue-rotate(180deg)"
     map_land = "#1E1712"
     map_ocean = "#0D0907"
     map_coast = "#4A382C"
@@ -97,6 +99,8 @@ else:
     tab_active_border = "1px solid #1C130E"
     tab_active_text = "#FFFFFF"
     grid_color = "#E8DEC8"
+    border_color = "#D6C7AE"
+    table_filter = "none"
     map_land = "#FDFBF7"
     map_ocean = "#E0F2FE"
     map_coast = "#CBD5E1"
@@ -129,6 +133,26 @@ st.markdown(f"""
         -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
         border-right: {glass_card_border} !important;
         box-shadow: {glass_card_shadow} !important;
+    }}
+
+    /* Theme-aware text for sidebar headings, widget labels, radio options and slider values */
+    [data-testid="stSidebar"] h3,
+    [data-testid="stSidebar"] h5,
+    [data-testid="stMain"] h4,
+    [data-testid="stWidgetLabel"] p,
+    [data-testid="stRadio"] label p,
+    [data-testid="stCaptionContainer"] p,
+    [data-testid="stSliderThumbValue"],
+    [data-testid="stSliderTickBar"] {{
+        color: {text_primary} !important;
+    }}
+    [data-testid="stWidgetLabel"] svg {{
+        stroke: {text_secondary} !important;
+    }}
+
+    /* Theme-aware dataframes */
+    [data-testid="stDataFrameResizable"] {{
+        filter: {table_filter};
     }}
 
     /* Top Glassy Confectionery Header */
@@ -346,7 +370,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ----------------- SIDEBAR CONTROLS -----------------
-st.sidebar.markdown("<p style='font-size:11px; color:#786858;'>Configure target confectionery product and spatial priorities.</p>", unsafe_allow_html=True)
+st.sidebar.markdown(f"<p style='font-size:11px; color:{text_secondary};'>Configure target confectionery product and spatial priorities.</p>", unsafe_allow_html=True)
 
 all_products = sorted(df_clean['Product Name'].unique())
 selected_product = st.sidebar.selectbox("Confectionery Product Line", options=all_products, index=0)
@@ -378,27 +402,27 @@ col_k1, col_k2, col_k3, col_k4 = st.columns(4)
 with col_k1:
     st.markdown(f"""
     <div class="glass-metric-tile">
-        <div class="metric-tile-label">Mean Lead Time Gain</div>
-        <div class="metric-tile-value">+{kpis['avg_lead_reduction_pct']:.1f}%</div>
-        <span class="glass-metric-delta delta-gain">ACROSS IMPROVABLE ROUTES</span>
+        <div class="metric-tile-label">Shipping Distance Cut</div>
+        <div class="metric-tile-value">{kpis['distance_reduction_pct']:.1f}%</div>
+        <span class="glass-metric-delta delta-gain">BEST MOVE PER PRODUCT</span>
     </div>
     """, unsafe_allow_html=True)
 
 with col_k2:
     st.markdown(f"""
     <div class="glass-metric-tile">
-        <div class="metric-tile-label">Freight Margin Stability</div>
-        <div class="metric-tile-value">{kpis['profit_stability_pct']:.1f}%</div>
-        <span class="glass-metric-delta delta-gain">+ TON-MILE FUEL SAVINGS</span>
+        <div class="metric-tile-label">Predicted Lead Time Gain</div>
+        <div class="metric-tile-value">{kpis['lead_reduction_pct']:.2f}%</div>
+        <span class="glass-metric-delta delta-neutral">MODEL ERROR ±{benchmarks['Linear Regression']['MAE']:.2f} DAYS</span>
     </div>
     """, unsafe_allow_html=True)
 
 with col_k3:
     st.markdown(f"""
     <div class="glass-metric-tile">
-        <div class="metric-tile-label">Scenario Reliability</div>
-        <div class="metric-tile-value">{kpis['avg_confidence_score']:.1f}%</div>
-        <span class="glass-metric-delta delta-gain">PREDICTION FIDELITY</span>
+        <div class="metric-tile-label">Est. Freight Savings</div>
+        <div class="metric-tile-value">${kpis['freight_savings']:,.0f}</div>
+        <span class="glass-metric-delta delta-gain">AT $0.04 PER KM / 100 ORDERS</span>
     </div>
     """, unsafe_allow_html=True)
 
@@ -465,8 +489,9 @@ with tab1:
             paper_bgcolor='rgba(0,0,0,0)',
             plot_bgcolor='rgba(0,0,0,0)',
             height=350,
+            font=dict(family=FONT_SANS, color=text_primary),
             showlegend=False,
-            margin=dict(l=15, r=15, t=55, b=35),
+            margin=dict(l=60, r=15, t=55, b=35),
             title={
                 'text': f"Predicted Lead Time Across Plants: {selected_product}",
                 'font': {'family': FONT_SANS, 'size': 13, 'color': text_primary},
@@ -476,7 +501,7 @@ with tab1:
             xaxis=dict(showgrid=False, linecolor=border_color, tickfont=dict(color=text_secondary, size=10), title=""),
             yaxis=dict(showgrid=True, gridcolor=grid_color, linecolor=border_color, tickfont=dict(color=text_secondary, size=10), title="Lead Time (Days)")
         )
-        st.plotly_chart(fig_sim, use_container_width=True)
+        st.plotly_chart(fig_sim, use_container_width=True, theme=None)
 
     with col_t1_right:
         st.markdown("#### Operational Impact Summary")
@@ -485,7 +510,7 @@ with tab1:
             column_config={
                 'candidate_factory': "Plant",
                 'simulated_lead_time': st.column_config.NumberColumn("Lead (d)", format="%.2f"),
-                'lead_reduction_pct': st.column_config.NumberColumn("Gain %", format="%+.1f%%"),
+                'lead_reduction_pct': st.column_config.NumberColumn("Gain %", format="%+.2f%%"),
                 'simulated_distance_km': st.column_config.NumberColumn("Distance (km)", format="%.0f"),
                 'freight_savings': st.column_config.NumberColumn("Freight Impact", format="$%+.2f")
             },
@@ -511,7 +536,9 @@ with tab2:
             paper_bgcolor='rgba(0,0,0,0)',
             plot_bgcolor='rgba(0,0,0,0)',
             height=350,
-            margin=dict(l=15, r=15, t=55, b=45),
+            font=dict(family=FONT_SANS, color=text_primary),
+            margin=dict(l=65, r=15, t=55, b=45),
+            coloraxis_showscale=False,
             title={
                 'text': f"Distance Variance vs Current Baseline: {selected_product}",
                 'font': {'family': FONT_SANS, 'size': 13, 'color': text_primary},
@@ -521,7 +548,7 @@ with tab2:
             xaxis=dict(title="", linecolor=border_color, tickfont=dict(color=text_secondary, size=10)),
             yaxis=dict(title="Distance Reduction (%)", gridcolor=grid_color, tickfont=dict(color=text_secondary, size=10))
         )
-        st.plotly_chart(fig_dist, use_container_width=True)
+        st.plotly_chart(fig_dist, use_container_width=True, theme=None)
 
     with col_w2:
         fig_scatter = px.scatter(
@@ -540,8 +567,9 @@ with tab2:
             paper_bgcolor='rgba(0,0,0,0)',
             plot_bgcolor='rgba(0,0,0,0)',
             height=350,
+            font=dict(family=FONT_SANS, color=text_primary),
             # Legend positioned cleanly below so it NEVER collides with title
-            margin=dict(l=15, r=15, t=55, b=65),
+            margin=dict(l=65, r=15, t=55, b=95),
             title={
                 'text': "Catalog-Wide Spatial Efficiency: Distance vs Lead Time Gain",
                 'font': {'family': FONT_SANS, 'size': 13, 'color': text_primary},
@@ -553,13 +581,14 @@ with tab2:
             legend=dict(
                 orientation="h",
                 yanchor="top",
-                y=-0.22,
+                y=-0.34,
+                title_text="",
                 xanchor="center",
                 x=0.5,
                 font=dict(size=9.5, color=text_secondary)
             )
         )
-        st.plotly_chart(fig_scatter, use_container_width=True)
+        st.plotly_chart(fig_scatter, use_container_width=True, theme=None)
 
 # ----------------- TAB 3: PRESCRIPTIVE RECOMMENDATIONS -----------------
 with tab3:
@@ -567,11 +596,13 @@ with tab3:
     top_recs = get_top_n_recommendations(scenarios_df, top_n=8, weight_speed=speed_weight, weight_profit=profit_weight)
     
     st.dataframe(
-        top_recs[['Product', 'Current_Factory', 'Candidate_Factory', 'Current_Lead_Time', 'Simulated_Lead_Time', 'Lead_Time_Reduction_Pct', 'Estimated_Freight_Savings', 'utility_score']],
+        top_recs[['Product', 'Current_Factory', 'Candidate_Factory', 'Order_Count', 'Distance_Reduction_Pct', 'Lead_Time_Reduction_Pct', 'Estimated_Freight_Savings', 'utility_score']],
         column_config={
-            'Current_Lead_Time': st.column_config.NumberColumn("Current (d)", format="%.2f"),
-            'Simulated_Lead_Time': st.column_config.NumberColumn("Optimized (d)", format="%.2f"),
-            'Lead_Time_Reduction_Pct': st.column_config.NumberColumn("Lead Gain", format="%+.1f%%"),
+            'Current_Factory': "Current Plant",
+            'Candidate_Factory': "Recommended Plant",
+            'Order_Count': st.column_config.NumberColumn("Orders", format="%d"),
+            'Distance_Reduction_Pct': st.column_config.NumberColumn("Distance Cut", format="%.1f%%"),
+            'Lead_Time_Reduction_Pct': st.column_config.NumberColumn("Lead Gain", format="%+.2f%%"),
             'Estimated_Freight_Savings': st.column_config.NumberColumn("Freight Savings", format="$%+.2f"),
             'utility_score': st.column_config.ProgressColumn("Pareto Score", min_value=0, max_value=100, format="%.1f")
         },
@@ -579,11 +610,14 @@ with tab3:
         use_container_width=True
     )
 
+    lead_move = top_recs.sort_values('Estimated_Freight_Savings', ascending=False).iloc[0]
+    same_plant = top_recs[(top_recs['Candidate_Factory'] == lead_move['Candidate_Factory']) & (top_recs['Order_Count'] >= 100)]
+    km_saved = lead_move['Current_Distance_KM'] - lead_move['Simulated_Distance_KM']
     st.markdown(f"""
     <div class="glass-insight-card">
-        <div class="insight-title">Executive Strategy: The Memphis Mid-South Consolidation</div>
+        <div class="insight-title">Where the Volume Is: {lead_move['Candidate_Factory']}</div>
         <div class="insight-text">
-            Reassigning high-volume product lines like <b>Wonka Bar - Milk Chocolate</b> (currently at Wicked Choccy's, Savannah GA) to <b>The Other Factory in Memphis, TN</b> captures significant geographic centrality. Memphis reduces trans-continental cross-shipping distances by an average of <b>680 km per order</b>, delivering an 18.3% fulfillment speed improvement without requiring manufacturing expansion.
+            The largest freight saving comes from moving <b>{lead_move['Product']}</b> from {lead_move['Current_Factory']} to <b>{lead_move['Candidate_Factory']}</b>. That cuts the average shipment by <b>{km_saved:,.0f} km ({lead_move['Distance_Reduction_Pct']:.1f}%)</b>, while predicted lead time changes by only {lead_move['Lead_Time_Reduction_Pct']:.2f}%. At these weights, {len(same_plant)} product line(s) with 100+ orders point to the same plant, covering {same_plant['Order_Count'].sum():,} orders. Plant capacity and retooling cost aren't in the dataset, so check both before acting.
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -593,7 +627,7 @@ with tab4:
     col_c1, col_c2 = st.columns([1, 1])
     with col_c1:
         st.markdown("#### Scenario Risk Profile")
-        risk_counts = ranked_scenarios['reallocation_status'].value_counts().reset_index()
+        risk_counts = ranked_scenarios.loc[~ranked_scenarios['Is_Current'], 'reallocation_status'].value_counts().reset_index()
         risk_counts.columns = ['Status', 'Count']
         fig_risk = px.pie(
             risk_counts,
@@ -610,6 +644,7 @@ with tab4:
         fig_risk.update_layout(
             paper_bgcolor='rgba(0,0,0,0)',
             height=300,
+            font=dict(family=FONT_SANS, color=text_primary),
             margin=dict(l=10, r=10, t=20, b=10),
             showlegend=True,
             legend=dict(
@@ -621,7 +656,7 @@ with tab4:
                 font=dict(size=10, color=text_secondary)
             )
         )
-        st.plotly_chart(fig_risk, use_container_width=True)
+        st.plotly_chart(fig_risk, use_container_width=True, theme=None)
 
     with col_c2:
         st.markdown("#### Route Archetype Clusters (K-Means)")
@@ -641,7 +676,7 @@ with tab4:
 
     st.markdown("#### Predictive Regressor Validation Metrics")
     b_df = pd.DataFrame(benchmarks).T
-    st.dataframe(b_df.style.format("{:.4f}").highlight_min(subset=['RMSE', 'MAE'], color='#065F46' if is_dark else '#D1FAE5').highlight_max(subset=['R2'], color='#065F46' if is_dark else '#D1FAE5'), use_container_width=True)
+    st.dataframe(b_df.style.format("{:.4f}").highlight_min(subset=['RMSE', 'MAE'], color='#D1FAE5').highlight_max(subset=['R2'], color='#D1FAE5'), use_container_width=True)
 
 # ----------------- TAB 5: CONTINENTAL NETWORK TOPOLOGY -----------------
 with tab5:
@@ -672,6 +707,7 @@ with tab5:
     fig_network.update_traces(marker=dict(symbol='square', size=14, line=dict(width=1.5, color='#FFFFFF' if not is_dark else '#120E0B')))
     fig_network.update_layout(
         height=450,
+        font=dict(family=FONT_SANS, color=text_primary),
         margin=dict(l=0, r=0, t=45, b=0),
         paper_bgcolor='rgba(0,0,0,0)',
         title={
@@ -681,8 +717,13 @@ with tab5:
             'y': 0.96
         },
         geo=dict(
+            bgcolor='rgba(0,0,0,0)',
+            showland=True,
             landcolor=map_land,
+            showlakes=True,
             lakecolor=map_ocean,
+            showsubunits=True,
+            subunitcolor=map_coast,
             coastlinecolor=map_coast,
             countrycolor=map_coast
         ),
@@ -695,7 +736,7 @@ with tab5:
             font=dict(size=10, color=text_secondary)
         )
     )
-    st.plotly_chart(fig_network, use_container_width=True)
+    st.plotly_chart(fig_network, use_container_width=True, theme=None)
 
 # Footer
 st.markdown("---")

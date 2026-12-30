@@ -27,9 +27,9 @@
 > - **Secret Factory** in Rock Island, Illinois
 > - **The Other Factory** in Memphis, Tennessee
 > 
-> When looking at 10,194 historical orders across 15 iconic products—like Wonka Bars, Laffy Taffy, and SweeTARTS—we noticed severe spatial inefficiencies. For example, high-volume chocolate lines manufactured in Georgia were consistently shipped 3,500 km across the country to Pacific West Coast customers.
+> When looking at 10,194 historical orders across 15 iconic products—like Wonka Bars, Laffy Taffy, and SweeTARTS—we noticed long average distances. For example, high-volume chocolate lines manufactured in Georgia were regularly shipped across the country to West Coast customers.
 > 
-> To model this mathematically, I implemented the **Haversine Great-Circle distance formula**, mapping origin factory coordinates to customer state centroids, uncovering that the baseline shipping distance averaged a staggering **1,977 km per order**."
+> To model this mathematically, I implemented the **Haversine Great-Circle distance formula**, mapping origin factory coordinates to customer state centroids, uncovering that the baseline shipping distance averaged **1,977 km per order**."
 
 ---
 
@@ -39,10 +39,10 @@
 > "Now, let's explore the live Streamlit web application.
 > 
 > At the top of the screen, you see our executive KPIs:
-> - An average **Potential Lead Time Reduction of 18.4%** across improvable routes.
-> - A **Profit Impact Stability of 100%+**, cushioned by freight cost savings.
-> - A **Scenario Confidence Score of 88.5%**.
-> - And an actionable **Recommendation Coverage** spanning 10 improvable product lines.
+> - A **25.2% cut in shipping distance** when each product makes its best move.
+> - A **predicted lead time gain of only 0.13%**, so this is a freight decision, not a speed one.
+> - About **$2,000 in estimated freight savings**, at an assumed $0.04 per km per 100 orders.
+> - And an actionable **Recommendation Coverage** spanning 13 of 15 product lines.
 > 
 > In **Tab 1: Factory Optimization Simulator**, a supply chain planner can select any product from the sidebar—for example, **Wonka Bar - Milk Chocolate**. The dashboard instantly runs our trained regression model and plots the predicted lead times across all five candidate factories against the current baseline.
 > 
@@ -58,8 +58,8 @@
 > Notice the sidebar slider: planners can adjust the optimization priority between **Lead Time Reduction (Speed)** and **Profit Stability (Cost)**.
 > 
 > Our top-ranked recommendation is:
-> - Reassigning **Wonka Bar - Milk Chocolate** from *Wicked Choccy's* in Georgia to **The Other Factory in Memphis, Tennessee**. Because Memphis is geographically central, this immediately slashes average shipping distance by **680 km per order** and reduces delivery lead time by **18.3%**!
-> - Similarly, moving **Wonka Bar - Nutty Crunch Surprise** from Arizona to the **Secret Factory in Illinois** cuts 820 km of trans-continental transit.
+> - Reassigning **Wonka Bar - Scrumdiddlyumptious** from *Lot's O' Nuts* in Arizona to the **Secret Factory in Illinois**, which cuts average shipping distance by **579 km per order (27.8%)**.
+> - Similarly, moving **Wonka Bar - Nutty Crunch Surprise** to the same plant saves **604 km per order (29.1%)**.
 > 
 > In **Tab 4: Risk & Impact Alerts**, we protect the business against margin erosion by automatically categorizing scenarios into *Optimal*, *Neutral*, and *High Risk*. Furthermore, our K-Means clustering algorithm partitions distribution routes into four archetypes, isolating high-latency corridors."
 
@@ -70,7 +70,7 @@
 
 > "Behind this application is a rigorous predictive machine learning pipeline.
 > 
-> I benchmarked three regressor architectures: Linear Regression, Random Forest, and Gradient Boosting. **Linear Regression** emerged as the best performing and most interpretable model, achieving an **R-squared of 0.6272** and a **Mean Absolute Error of only 0.92 days**—predicting shipping lead times with sub-day precision.
+> I benchmarked three regressor architectures: Linear Regression, Random Forest, and Gradient Boosting. All three are effectively tied. I use **Linear Regression** because it's the easiest to interpret, with an **R-squared of 0.627** and a **Mean Absolute Error of 0.92 days**.
 > 
 > The codebase is built with production modularity:
 > - `src/data_processing.py` handles Haversine geospatial calculations.
@@ -83,7 +83,7 @@
 ### [05:30 - 06:15] Conclusion & Strategic Impact
 *(Show final summary slide)*
 
-> "In conclusion, this project elevates Nassau Candy from static, legacy rules to intelligent, prescriptive decision-making. By implementing these top factory reallocations, Nassau Candy can shorten delivery lead times by 18.4%, save thousands of transit kilometers, and safeguard operating margins.
+> "In conclusion, this project elevates Nassau Candy from static, legacy rules to intelligent, prescriptive decision-making. By implementing these top factory reallocations, Nassau Candy can cut shipping distance by about a quarter. Lead time barely changes, and plant capacity still needs to be checked.
 > 
 > Thank you so much for your time and consideration!"
 

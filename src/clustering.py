@@ -13,23 +13,23 @@ SCALER_PATH = os.path.join(os.path.dirname(__file__), '..', 'models', 'clusterin
 
 CLUSTER_DESCRIPTIONS = {
     0: {
-        'name': 'Standard Regional Flow',
-        'desc': 'Balanced distances (~1,200 km) and typical 4.2-day lead times. Low operational friction.',
-        'color': '#3B82F6'
-    },
-    1: {
-        'name': 'Long-Haul High Latency',
-        'desc': 'Trans-continental routes (>2,800 km) with extended 5.5-day transit times. Prime reallocation candidates.',
+        'name': 'Long-Haul Cross-Country',
+        'desc': 'Longest routes (~3,150 km average). 30% of order lines but 48% of all kilometres. Prime reallocation candidates.',
         'color': '#EF4444'
     },
-    2: {
-        'name': 'High-Volume Bulk Freight',
-        'desc': 'High unit count orders generating major logistics weight. Substantial fuel cost sensitivity.',
+    1: {
+        'name': 'High-Volume Bulk Orders',
+        'desc': 'About 7.6 units per line against 3 elsewhere, and the largest share of gross profit.',
         'color': '#F59E0B'
     },
+    2: {
+        'name': 'Regional Standard Freight',
+        'desc': 'Shortest routes (~1,130 km) but the slowest lead times (5.25 days), because 84% ship Standard Class.',
+        'color': '#3B82F6'
+    },
     3: {
-        'name': 'High-Margin Express Corridor',
-        'desc': 'High-profit premium orders utilizing expedited shipping. Critical SLA protection required.',
+        'name': 'Expedited Corridor',
+        'desc': 'Same Day, First and Second Class orders averaging 1.8 days in transit.',
         'color': '#10B981'
     }
 }

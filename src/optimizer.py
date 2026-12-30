@@ -27,9 +27,10 @@ def rank_factory_reallocations(scenarios_df, weight_speed=0.6, weight_profit=0.4
 
     df['utility_score'] = (weight_speed * df['norm_speed'] + weight_profit * df['norm_profit']) * 100.0
 
-    # Risk level classification
+    # Risk level classification. Predicted lead time barely responds to distance in this
+    # data, so added distance is what marks a scenario as eroding freight margin.
     conditions = [
-        (df['Lead_Time_Reduction_Pct'] < -5.0) | (df['Estimated_Freight_Savings'] < -500.0),
+        (df['Distance_Reduction_Pct'] < -5.0) | (df['Estimated_Freight_Savings'] < -500.0),
         (df['Lead_Time_Reduction_Pct'] >= 0.0) & (df['Estimated_Freight_Savings'] >= 0.0),
     ]
     choices = ['High Risk (Erosion)', 'Optimal / Gain']
@@ -59,29 +60,27 @@ def get_top_n_recommendations(scenarios_df, top_n=5, weight_speed=0.6, weight_pr
 
 def compute_optimization_kpis(ranked_df):
     """
-    Computes top-level KPIs:
+    Computes top-level KPIs over the best improving move for each product,
+    weighted by order count so that low-volume products don't dominate:
+    - Distance Reduction (%)
     - Lead Time Reduction (%)
-    - Profit Impact Stability
-    - Scenario Confidence Score
+    - Estimated Freight Savings ($)
     - Recommendation Coverage
     """
-    realloc_candidates = ranked_df[~ranked_df['Is_Current']]
-    top_candidates = realloc_candidates[realloc_candidates['Lead_Time_Reduction_Pct'] > 0]
+    improving = ranked_df[~ranked_df['Is_Current'] & (ranked_df['Distance_Reduction_Pct'] > 0)]
+    best = improving.sort_values(by='utility_score', ascending=False).drop_duplicates('Product')
+    total_products = ranked_df['Product'].nunique()
 
-    avg_lead_reduction = top_candidates['Lead_Time_Reduction_Pct'].mean() if len(top_candidates) > 0 else 0.0
-    profit_stability = top_candidates['Profit_Impact_Stability'].mean() if len(top_candidates) > 0 else 100.0
-    avg_confidence = top_candidates['Scenario_Confidence_Score'].mean() if len(top_candidates) > 0 else 90.0
-
-    total_products = len(ranked_df['Product'].unique())
-    improvable_products = len(top_candidates['Product'].unique())
-    coverage_pct = (improvable_products / max(total_products, 1)) * 100.0
+    def weighted_reduction(current, simulated):
+        before = (best[current] * best['Order_Count']).sum()
+        after = (best[simulated] * best['Order_Count']).sum()
+        return (before - after) / max(before, 0.001) * 100.0
 
     return {
-        'avg_lead_reduction_pct': avg_lead_reduction,
-        'profit_stability_pct': profit_stability,
-        'avg_confidence_score': avg_confidence,
-        'recommendation_coverage_pct': coverage_pct,
-        'improvable_products_count': improvable_products,
+        'distance_reduction_pct': weighted_reduction('Current_Distance_KM', 'Simulated_Distance_KM'),
+        'lead_reduction_pct': weighted_reduction('Current_Lead_Time', 'Simulated_Lead_Time'),
+        'freight_savings': best['Estimated_Freight_Savings'].sum(),
+        'recommendation_coverage_pct': len(best) / max(total_products, 1) * 100.0,
+        'improvable_products_count': len(best),
         'total_products_count': total_products
     }
-

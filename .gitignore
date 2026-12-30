@@ -1,0 +1,4 @@
+# Rendered videos are shared by link, not stored in git
+deliverables/*.mp4
+render_tmp/
+__pycache__/

@@ -1,0 +1,73 @@
+FINAL NARRATION SCRIPT
+Factory Reallocation & Shipping Optimization Recommendation System for Nassau Candy Distributor
+Presenter: Ullas, Machine Learning Intern, Unified Mentor
+Runtime: 4:02   Voice: edge-tts en-US-AndrewMultilingualNeural, rate -2%
+
+
+[0:00-0:22] 1. The question
+
+0:01  Nassau Candy ships from five plants, and the average order travels almost 2,000 kilometres.
+0:07  Some of that distance comes from one decision. Which plant makes which product.
+0:12  I'm Ullas, a machine learning intern at Unified Mentor.
+0:16  This project asks a simple question. What changes if a product moves to a different plant?
+
+[0:22-0:49] 2. Data and method
+
+0:22  The data is 10,194 shipment records, covering 15 products and five plants.
+0:30  Each product is made at exactly one plant. So I can't observe a move. I have to simulate it.
+0:36  For every product, I swap the plant, recompute the distance to each customer, and predict the new lead time.
+0:43  That gives 75 scenarios. 15 products, times five plants.
+
+[0:49-1:08] 3. App overview
+
+0:49  Here's the app. The strip at the top sums up the best move for each product.
+0:54  Shipping distance drops by 25.2%. Predicted lead time barely moves, at 0.13%.
+1:03  It runs in a light theme and a dark one, with the same controls on the left.
+
+[1:08-1:32] 4. Tab 01, Plant Allocation Simulator
+
+1:09  Tab one is the simulator. It opens on Everlasting Gobstopper, which only has three orders.
+1:15  So I'll switch to Scrumdiddlyumptious, with just over two thousand.
+1:19  Every plant predicts about the same lead time, close to 4.25 days.
+1:24  But look at the distance column. It goes from 2,086 kilometres down to 1,507.
+
+[1:32-1:59] 5. Tab 02, Spatial Reassignment Matrix
+
+1:32  Tab two compares the options. On the left, each bar is the distance change for one candidate plant.
+1:39  Secret Factory, in Rock Island, Illinois, cuts it by 27.8%.
+1:45  On the right is every scenario. Left to right, distance changes a lot. Up and down, lead time hardly changes at all.
+1:53  That's the main finding. In this data, lead time follows the shipping mode, not the distance.
+
+[1:59-2:28] 6. Tab 03, Prescriptive Recommendations
+
+2:00  Tab three ranks the moves. A slider sets how much weight goes to speed, and how much to freight.
+2:07  At the default 60/40 split, five Wonka Bar lines come out on top. All five point to Secret Factory.
+2:14  Those five carry about 97% of the orders.
+2:18  If I push the weight to 90% speed, Fun Dip jumps to first place. It has three orders.
+2:25  That's why the table shows order counts next to the score.
+
+[2:28-2:59] 7. Tab 04, Margin Protection and Clusters
+
+2:29  Tab four is the risk check. Of 60 possible moves, 36 help, and 22 add more than 5% extra distance.
+2:38  K-means splits the routes into four groups. The long-haul group is 30% of orders, but 48% of the kilometres.
+2:47  The model table is at the bottom. All three regressors land within 0.01 on R squared, so I use the simplest one.
+2:55  It's off by 0.92 days on average.
+
+[2:59-3:08] 8. Tab 05, Continental Network Topology
+
+2:59  Tab five maps the plants, and you can see why Rock Island wins. It sits near the middle, while Arizona and Georgia are out at the edges.
+
+[3:08-3:34] 9. The fix, and the ranking code
+
+3:08  One thing I had to fix. The first model used both product and factory as inputs.
+3:13  Since each product has one factory, those two columns say the same thing. Test scores looked fine, but simulated lead times came out in the trillions of days.
+3:24  Dropping the factory column solved it, and the test score didn't change.
+3:28  The ranking itself is short. Normalize both gains, weight them, and add them up.
+
+[3:34-4:02] 10. Limits and next step
+
+3:35  There are limits. The freight rate is an assumption, four cents per kilometre for every hundred orders.
+3:41  And the data doesn't include plant capacity, so nobody should move five lines on this alone.
+3:48  What it does give you is a short list, and a clear reason for each item on it.
+3:52  I'd start with a trial on one product line, and check it against real freight invoices.
+3:57  I'm Ullas. Thanks for watching.

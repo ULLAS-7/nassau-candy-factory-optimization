@@ -133,6 +133,9 @@ st.markdown(f"""
     [data-testid="stHeader"] * {{
         color: {text_primary} !important;
     }}
+    [data-testid="stToolbarActionButtonIcon"] {{
+        filter: {'invert(1)' if is_dark else 'none'};
+    }}
 
     /* Glassy Sidebar */
     [data-testid="stSidebar"] {{

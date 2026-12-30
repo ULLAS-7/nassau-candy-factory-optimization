@@ -126,6 +126,14 @@ st.markdown(f"""
         background-attachment: fixed !important;
     }}
 
+    /* Streamlit toolbar follows the active theme */
+    [data-testid="stHeader"] {{
+        background: transparent !important;
+    }}
+    [data-testid="stHeader"] * {{
+        color: {text_primary} !important;
+    }}
+
     /* Glassy Sidebar */
     [data-testid="stSidebar"] {{
         background: {glass_card_bg} !important;
